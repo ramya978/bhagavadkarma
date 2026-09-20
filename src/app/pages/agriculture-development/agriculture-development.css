@@ -1,1 +1,16 @@
 /* Agriculture Development page styles */
+
+/* ── Extracted from inline style="" attributes in agriculture-development.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.agriculture-development-s1 {
+  background-image: url('/assets/images/banners/agriculture-development-banner.webp') !important;
+}
+.agriculture-development-s2 {
+  list-style: disc !important;
+  padding-left: 20px !important;
+  margin-bottom: 20px !important;
+}

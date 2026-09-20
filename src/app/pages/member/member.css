@@ -1,0 +1,82 @@
+
+
+/* ── Extracted from inline style="" attributes in member.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.member-s1 {
+  background-image: url('/assets/images/banners/become-a-member-banner.webp') !important;
+}
+.member-s2 {
+  position: fixed !important;
+  bottom: 32px !important;
+  right: 32px !important;
+  background: white !important;
+  color: black !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+  min-width: 300px !important;
+  max-width: 360px !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25) !important;
+  transform: translateY(100px) !important;
+  opacity: 0 !important;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1) !important;
+  z-index: 99999 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+.member-s3 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 14px 18px !important;
+}
+.member-s4 {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  background: rgb(61,73,58) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+.member-s5 {
+  font-size: 18px !important;
+  color: white !important;
+}
+.member-s6 {
+  flex: 1 !important;
+}
+.member-s7 {
+  font-size: 11px !important;
+  color: black !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 2px !important;
+  font-weight: 500 !important;
+}
+.member-s8 {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: black !important;
+  line-height: 1.2 !important;
+}
+.member-s9 {
+  font-size: 11px !important;
+  color: #555 !important;
+  margin-top: 2px !important;
+}
+.member-s10 {
+  height: 3px !important;
+  background: rgba(0,0,0,0.08) !important;
+}
+.member-s11 {
+  height: 100% !important;
+  background: #4a6741 !important;
+  width: 100% !important;
+  transition: width linear !important;
+}

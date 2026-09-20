@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Appontment } from './appontment';
+import { AppontmentComponent } from './appontment';
 
-describe('Appontment', () => {
-  let component: Appontment;
-  let fixture: ComponentFixture<Appontment>;
+describe('AppontmentComponent', () => {
+  let component: AppontmentComponent;
+  let fixture: ComponentFixture<AppontmentComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Appontment],
+      imports: [AppontmentComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Appontment);
+    fixture = TestBed.createComponent(AppontmentComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

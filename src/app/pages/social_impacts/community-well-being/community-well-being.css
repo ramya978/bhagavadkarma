@@ -89,7 +89,8 @@
     margin-bottom: 30px;
 }
 
-.section-title h3 {
+.section-title h3,
+.section-title .section-sub-title {
     font-size: 14px;
     font-weight: 600;
     color: #2d6a4f;
@@ -187,4 +188,68 @@
         display: grid;
     grid-template-columns: repeat(auto-fit, minmax(283px, 1fr));
     gap: 17px;
+}
+
+/* ── Extracted from inline style="" attributes in community-well-being.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.community-well-being-s1 {
+  background-image: url('/assets/images/banners/community-well-being-banner.webp') !important;
+}
+.community-well-being-s2 {
+  background: #e8f5e9 !important;
+}
+.community-well-being-s3 {
+  font-size: 28px !important;
+  color: #2d6a4f !important;
+}
+.community-well-being-s4 {
+  background: #e3f2fd !important;
+}
+.community-well-being-s5 {
+  font-size: 28px !important;
+  color: #1565c0 !important;
+}
+.community-well-being-s6 {
+  background: #fce4ec !important;
+}
+.community-well-being-s7 {
+  font-size: 28px !important;
+  color: #c62828 !important;
+}
+.community-well-being-s8 {
+  background: #fff3e0 !important;
+}
+.community-well-being-s9 {
+  font-size: 28px !important;
+  color: #e65100 !important;
+}
+.community-well-being-s10 {
+  background: #f3e5f5 !important;
+}
+.community-well-being-s11 {
+  font-size: 28px !important;
+  color: #6a1b9a !important;
+}
+.community-well-being-s12 {
+  font-size: 28px !important;
+  color: #2e7d32 !important;
+}
+.community-well-being-s13 {
+  font-size: 28px !important;
+  color: #bf360c !important;
+}
+.community-well-being-s14 {
+  font-size: 28px !important;
+  color: #0d47a1 !important;
+}
+.community-well-being-s15 {
+  font-size: 28px !important;
+  color: #880e4f !important;
+}
+.community-well-being-s16 {
+  margin-top: 40px !important;
 }

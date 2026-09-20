@@ -1,15 +1,45 @@
+/* ============================================================================
+ *  function.js — theme initialisation (Awaiken "Restraint" template)
+ * ============================================================================
+ *  Bundled into app.min.js via angular.json → "scripts" (runs once, before
+ *  Angular boots).
+ *
+ *  WHY MOST BLOCKS BELOW ARE COMMENTED OUT
+ *  --------------------------------------
+ *  This file came from the static HTML version of the theme, where the page
+ *  markup already existed when the script ran. In this Angular app the script
+ *  runs BEFORE Angular renders any page, so every `$('.selector')` below found
+ *  zero elements and every plugin initialiser was a silent no-op. They never
+ *  affected the live UI. Their plugins (Swiper, SlickNav, Waypoints,
+ *  CounterUp, YTPlayer, Magnific Popup, jQuery Validator, SplitText,
+ *  ScrollTrigger, Parallaxie) were therefore removed from the bundle to cut
+ *  ~430 KB of render-blocking JavaScript.
+ *
+ *  They must stay disabled now that pages are prerendered to static HTML:
+ *  the markup IS present when this script runs, so re-enabling them would
+ *  start effects the site has never shown (split-text animations, a duplicate
+ *  SlickNav mobile menu, counters restarting, etc.) — i.e. a UI change.
+ *
+ *  What still runs: WOW.js scroll animations (started when Angular signals the
+ *  app is ready — see initWow) and the two guarded helpers.
+ * ========================================================================== */
 (function ($) {
-    "use strict";
-	
-	var $window = $(window); 
-	var $body = $('body'); 
+	"use strict";
 
-	/* Preloader Effect */
-	$window.on('load', function(){
-		$(".preloader").fadeOut(600);
-	});
+	var $window = $(window);
 
-	/* Sticky Header */	
+	/* Preloader Effect
+	 * DISABLED — the preloader is now removed by Angular (App component) at the
+	 * exact moment the page is ready, which matches the previous behaviour
+	 * (Angular used to replace the preloader markup on bootstrap). A 600 ms
+	 * fade on window "load" would have introduced a new, different transition.
+	 *
+	 * $window.on('load', function(){
+	 *	$(".preloader").fadeOut(600);
+	 * });
+	 */
+
+	/* Sticky Header — kept (guarded; no-op unless .active-sticky-header exists) */
 	if($('.active-sticky-header').length){
 		$window.on('resize', function(){
 			setHeaderHeight();
@@ -17,8 +47,8 @@
 
 		function setHeaderHeight(){
 	 		$("header.main-header").css("height", $('header .header-sticky').outerHeight());
-		}	
-	
+		}
+
 		$window.on("scroll", function() {
 			var fromTop = $(window).scrollTop();
 			setHeaderHeight();
@@ -26,14 +56,16 @@
 			$("header .header-sticky").toggleClass("hide", (fromTop > headerHeight + 100));
 			$("header .header-sticky").toggleClass("active", (fromTop > 600));
 		});
-	}	
-	
-	/* Slick Menu JS */
-	$('#menu').slicknav({
-		label : '',
-		prependTo : '.responsive-menu'
-	});
+	}
 
+	/* Slick Menu JS
+	 * DISABLED — plugin (jquery.slicknav.js) removed. The mobile menu is the
+	 * Angular one in app.html (isMenuOpen / toggleMenu()).
+	 *
+	 * $('#menu').slicknav({ label : '', prependTo : '.responsive-menu' });
+	 */
+
+	/* Scroll-to-top links — kept (guarded; no-op unless a[href='#top'] exists) */
 	if($("a[href='#top']").length){
 		$(document).on("click", "a[href='#top']", function() {
 			$("html, body").animate({ scrollTop: 0 }, "slow");
@@ -41,273 +73,87 @@
 		});
 	}
 
-	/* Hero Slider Layout JS */
-	const hero_slider_layout = new Swiper('.hero-slider-layout .swiper', {
-		slidesPerView : 1,
-		speed: 1000,
-		spaceBetween: 0,
-		loop: true,
-		autoplay: {
-			delay: 4000,
-		},
-		pagination: {
-			el: '.hero-pagination',
-			clickable: true,
-		},
-	});
+	/* Hero Slider Layout JS
+	 * DISABLED — plugin (swiper-bundle.min.js) removed; no .hero-slider-layout
+	 * slider exists in any template.
+	 *
+	 * const hero_slider_layout = new Swiper('.hero-slider-layout .swiper', {
+	 *	slidesPerView : 1, speed: 1000, spaceBetween: 0, loop: true,
+	 *	autoplay: { delay: 4000 },
+	 *	pagination: { el: '.hero-pagination', clickable: true },
+	 * });
+	 */
 
-	/* Skill Bar */
-	if ($('.skills-progress-bar').length) {
-		$('.skills-progress-bar').waypoint(function() {
-			$('.skillbar').each(function() {
-				$(this).find('.count-bar').animate({
-				width:$(this).attr('data-percent')
-				},2000);
-			});
-		},{
-			offset: '70%'
-		});
+	/* Skill Bar
+	 * DISABLED — plugin (jquery.waypoints.min.js) removed; no .skills-progress-bar
+	 * exists in any template.
+	 *
+	 * if ($('.skills-progress-bar').length) {
+	 *	$('.skills-progress-bar').waypoint(function() {
+	 *		$('.skillbar').each(function() {
+	 *			$(this).find('.count-bar').animate({ width:$(this).attr('data-percent') },2000);
+	 *		});
+	 *	},{ offset: '70%' });
+	 * }
+	 */
+
+	/* Youtube Background Video JS
+	 * DISABLED — plugin (jquery.mb.YTPlayer.min.js) removed; no #herovideo
+	 * element exists (the hero uses a native <video>).
+	 *
+	 * if ($('#herovideo').length) { var myPlayer = $("#herovideo").YTPlayer(); }
+	 */
+
+	/* Init Counter
+	 * DISABLED — plugins (waypoints + counterup) removed. The numbers inside
+	 * .counter always rendered as static text in the Angular app.
+	 *
+	 * if ($('.counter').length) { $('.counter').counterUp({ delay: 6, time: 3000 }); }
+	 */
+
+	/* Image Reveal Animation + Text Effect Animations (.reveal,
+	 * .text-anime-style-1/2/3)
+	 * DISABLED — plugins (SplitText.js, ScrollTrigger.min.js) removed. These
+	 * never ran in the Angular app (no matching elements at script time), so
+	 * headings always rendered as plain text. GSAP core is still bundled
+	 * because magiccursor.js uses it.
+	 *
+	 * Original code preserved in git history (commit before the SEO pass).
+	 */
+
+	/* Parallaxie js — already commented out in the original theme; plugin
+	 * (parallaxie.js) removed from the bundle. */
+
+	/* Zoom Gallery screenshot + Popup Video
+	 * DISABLED — plugin (jquery.magnific-popup.min.js) removed. .gallery-items
+	 * and .popup-video links were never initialised in the Angular app, so they
+	 * always behaved as normal links.
+	 *
+	 * $('.gallery-items').magnificPopup({ delegate: 'a', type: 'image', ... });
+	 * $('.popup-video').magnificPopup({ type: 'iframe', mainClass: 'mfp-fade', ... });
+	 */
+
+	/* Contact + Appointment form validation
+	 * DISABLED — plugin (validator.min.js) removed. #contactForm /
+	 * #appointmentForm do not exist, and the PHP endpoints it posted to
+	 * (form-process.php / form-appointment.php) are not part of this site.
+	 * Forms are validated and submitted by the Angular components
+	 * (pages/contact/contact.ts, pages/appontment/appontment.ts).
+	 */
+
+	/* Animated Wow Js — ACTIVE.
+	 * Started once Angular dispatches "bk:app-ready" (App component, after the
+	 * first render), so elements animate when the visitor first sees the page,
+	 * exactly as before prerendering. The 10 s timer is a safety net in case
+	 * that event never arrives (e.g. a JavaScript error elsewhere).
+	 */
+	var wowStarted = false;
+	function initWow() {
+		if (wowStarted) { return; }
+		wowStarted = true;
+		new WOW().init();
 	}
+	window.addEventListener('bk:app-ready', initWow, { once: true });
+	setTimeout(initWow, 10000);
 
-	/* Youtube Background Video JS */
-	if ($('#herovideo').length) {
-		var myPlayer = $("#herovideo").YTPlayer();
-	}
-
-	/* Init Counter */
-	if ($('.counter').length) {
-		$('.counter').counterUp({ delay: 6, time: 3000 });
-	}
-
-	/* Image Reveal Animation */
-	if ($('.reveal').length) {
-        gsap.registerPlugin(ScrollTrigger);
-        let revealContainers = document.querySelectorAll(".reveal");
-        revealContainers.forEach((container) => {
-            let image = container.querySelector("img");
-            let tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: container,
-                    toggleActions: "play none none none"
-                }
-            });
-            tl.set(container, {
-                autoAlpha: 1
-            });
-            tl.from(container, 1, {
-                xPercent: -100,
-                ease: Power2.out
-            });
-            tl.from(image, 1, {
-                xPercent: 100,
-                scale: 1,
-                delay: -1,
-                ease: Power2.out
-            });
-        });
-    }
-
-	/* Text Effect Animation */
-	if ($('.text-anime-style-1').length) {
-		let staggerAmount 	= 0.05,
-			translateXValue = 0,
-			delayValue 		= 0.5,
-		   animatedTextElements = document.querySelectorAll('.text-anime-style-1');
-		
-		animatedTextElements.forEach((element) => {
-			let animationSplitText = new SplitText(element, { type: "chars, words" });
-				gsap.from(animationSplitText.words, {
-				duration: 1,
-				delay: delayValue,
-				x: 20,
-				autoAlpha: 0,
-				stagger: staggerAmount,
-				scrollTrigger: { trigger: element, start: "top 85%" },
-				});
-		});		
-	}
-	
-	if ($('.text-anime-style-2').length) {				
-		let	 staggerAmount 		= 0.03,
-			 translateXValue	= 20,
-			 delayValue 		= 0.1,
-			 easeType 			= "power2.out",
-			 animatedTextElements = document.querySelectorAll('.text-anime-style-2');
-		
-		animatedTextElements.forEach((element) => {
-			let animationSplitText = new SplitText(element, { type: "chars, words" });
-				gsap.from(animationSplitText.chars, {
-					duration: 1,
-					delay: delayValue,
-					x: translateXValue,
-					autoAlpha: 0,
-					stagger: staggerAmount,
-					ease: easeType,
-					scrollTrigger: { trigger: element, start: "top 85%"},
-				});
-		});		
-	}
-	
-	if ($('.text-anime-style-3').length) {		
-		let	animatedTextElements = document.querySelectorAll('.text-anime-style-3');
-		
-		 animatedTextElements.forEach((element) => {
-			//Reset if needed
-			if (element.animation) {
-				element.animation.progress(1).kill();
-				element.split.revert();
-			}
-
-			element.split = new SplitText(element, {
-				type: "lines,words,chars",
-				linesClass: "split-line",
-			});
-			gsap.set(element, { perspective: 400 });
-
-			gsap.set(element.split.chars, {
-				opacity: 0,
-				x: "50",
-			});
-
-			element.animation = gsap.to(element.split.chars, {
-				scrollTrigger: { trigger: element,	start: "top 90%" },
-				x: "0",
-				y: "0",
-				rotateX: "0",
-				opacity: 1,
-				duration: 1,
-				ease: Back.easeOut,
-				stagger: 0.02,
-			});
-		});		
-	}
-
-	/* Parallaxie js */
-	/* var $parallaxie = $('.parallaxie');
-	if($parallaxie.length && ($window.width() > 991))
-	{
-		if ($window.width() > 768) {
-			$parallaxie.parallaxie({
-				speed: 0.55,
-				offset: 0,
-			});
-		}
-	} */
-
-	/* Zoom Gallery screenshot */
-	$('.gallery-items').magnificPopup({
-		delegate: 'a',
-		type: 'image',
-		closeOnContentClick: false,
-		closeBtnInside: false,
-		mainClass: 'mfp-with-zoom',
-		image: {
-			verticalFit: true,
-		},
-		gallery: {
-			enabled: true
-		},
-		zoom: {
-			enabled: true,
-			duration: 300, // don't foget to change the duration also in CSS
-			opener: function(element) {
-			  return element.find('img');
-			}
-		}
-	});
-
-	/* Contact form validation */
-	var $contactform = $("#contactForm");
-	$contactform.validator({focus: false}).on("submit", function (event) {
-		if (!event.isDefaultPrevented()) {
-			event.preventDefault();
-			submitForm();
-		}
-	});
-
-	function submitForm(){
-		/* Ajax call to submit form */
-		$.ajax({
-			type: "POST",
-			url: "form-process.php",
-			data: $contactform.serialize(),
-			success : function(text){
-				if (text === "success"){
-					formSuccess();
-				} else {
-					submitMSG(false,text);
-				}
-			}
-		});
-	}
-
-	function formSuccess(){
-		$contactform[0].reset();
-		submitMSG(true, "Message Sent Successfully!")
-	}
-
-	function submitMSG(valid, msg){
-		if(valid){
-			var msgClasses = "h4 text-success";
-		} else {
-			var msgClasses = "h4 text-danger";
-		}
-		$("#msgSubmit").removeClass().addClass(msgClasses).text(msg);
-	}
-	/* Contact form validation end */
-
-	/* Appointment form validation */
-	var $appointmentForm = $("#appointmentForm");
-	$appointmentForm.validator({focus: false}).on("submit", function (event) {
-		if (!event.isDefaultPrevented()) {
-			event.preventDefault();
-			submitappointmentForm();
-		}
-	});
-
-	function submitappointmentForm(){
-		/* Ajax call to submit form */
-		$.ajax({
-			type: "POST",
-			url: "form-appointment.php",
-			data: $appointmentForm.serialize(),
-			success : function(text){
-				if (text === "success"){
-					appointmentformSuccess();
-				} else {
-					appointmentsubmitMSG(false,text);
-				}
-			}
-		});
-	}
-
-	function appointmentformSuccess(){
-		$appointmentForm[0].reset();
-		appointmentsubmitMSG(true, "Message Sent Successfully!")
-	}
-
-	function appointmentsubmitMSG(valid, msg){
-		if(valid){
-			var msgClasses = "h3 text-success";
-		} else {
-			var msgClasses = "h3 text-danger";
-		}
-		$("#msgSubmit").removeClass().addClass(msgClasses).text(msg);
-	}
-	/* Appointment form validation end */
-
-	/* Animated Wow Js */	
-	new WOW().init();
-
-	/* Popup Video */
-	if ($('.popup-video').length) {
-		$('.popup-video').magnificPopup({
-			type: 'iframe',
-			mainClass: 'mfp-fade',
-			removalDelay: 160,
-			preloader: false,
-			fixedContentPos: true
-		});
-	}
-	
 })(jQuery);

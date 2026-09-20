@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Mystic } from './mystic';
+import { MysticComponent } from './mystic';
 
-describe('Mystic', () => {
-  let component: Mystic;
-  let fixture: ComponentFixture<Mystic>;
+describe('MysticComponent', () => {
+  let component: MysticComponent;
+  let fixture: ComponentFixture<MysticComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Mystic],
+      imports: [MysticComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Mystic);
+    fixture = TestBed.createComponent(MysticComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

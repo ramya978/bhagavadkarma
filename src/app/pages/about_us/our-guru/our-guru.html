@@ -1,27 +1,24 @@
 <!-- Page Header Start -->
-<div class="page-header parallaxie" style="position:relative; overflow:hidden;">
+<div class="page-header parallaxie our-guru-s1">
     
     <!-- Background Video Start -->
-    <video autoplay loop muted playsinline 
-        style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); 
-               min-width:100%; min-height:100%; width:auto; height:auto; 
-               object-fit:cover; z-index:0;">
-        <source src="assets/images/Gallery/OUR GURU/BANNER VIDEO.mp4" type="video/mp4">
+    <video class="our-guru-s2" autoplay loop muted playsinline 
+       >
+        <source src="assets/videos/our-guru-banner.mp4" type="video/mp4">
     </video>
     <!-- Background Video End -->
 
     <!-- Dark Overlay -->
-    <div style="position:absolute; top:0; left:0; width:100%; height:100%; 
-                background:rgba(0,0,0,0.5); z-index:1;"></div>
+    <div class="our-guru-s3"></div>
 
-    <div class="container" style="position:relative; z-index:2;">
+    <div class="container our-guru-s4">
         <div class="row align-items-center">
             <div class="col-lg-12">
                 <div class="page-header-box">
                     <h1 class="text-anime-style-2" data-cursor="-opaque">Our Guru</h1>
                     <nav class="wow fadeInUp" aria-label="Breadcrumb">
                         <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="#">about us</a></li>
+                            <li class="breadcrumb-item"><a routerLink="/who-we-are">about us</a></li>
                             <li class="breadcrumb-item active" aria-current="page">our guru</li>
                         </ol>
                     </nav>
@@ -32,11 +29,7 @@
 </div>
 <!-- Page Header End -->
 
-<style>
-    .about-images1:hover .about-image-title h2{
-        color: var(--accent-color);
-    }
-</style>
+<!-- (component styles that were embedded here now live in our-guru.css) -->
 
 
 
@@ -47,19 +40,19 @@
             <div class="col-lg-6">
                 <div class="about-us-content">
                     <div class="section-title">
-                        <h3 class="wow fadeInUp">unlocking the secrets</h3>
+                        <span class="section-sub-title wow fadeInUp">unlocking the secrets</span>
                         <h2 class="text-anime-style-2" data-cursor="-opaque">Unlocking the Secrets of <span>Mysticism and the Sixth Sense</span></h2>
                     </div>
 
                     <div class="about-content-body">
                         <div class="about-benefit-item wow fadeInUp" data-wow-delay="0.2s">
                             <div class="icon-box">
-                                <img decoding="async" src="assets/images/Gallery/OUR GURU/9._Our_Guru.png" alt="Mystical icon">
+                                <img decoding="async" src="assets/images/icons/mysticism-sixth-sense-icon.webp" alt="Mysticism and sixth sense icon" width="500" height="500">
                             </div>
                             <div class="about-benefit-item-content">
                                 <h3>The Mystical Insights and the Sacred Secrets of a Himalayan Monk:</h3>
                                 <p>Many people may speak about mysticism and the sixth sense, but only a few truly grasp its profound significance. In today's era of corporate gurus, if the younger generation asks if they can show a person who has demonstrated the true power of mysticism and sixth sense through their own spiritual life, no one can give a personal answer for that, because finding such personalities is not so easy.</p>
-                                <p style="margin-top: 10px;">Absolutely, there is a remarkable Himalayan monk from Southern India, Dr. Swami Bhadraanand, whose extraordinary prophetic abilities have revealed to the world the true power of the sixth sense. In the world of predictions, people widely recognise him as "Indian Nostradamus." However, his predictions have proven to be even more accurate than those of Nostradamus himself.</p>
+                                <p class="our-guru-s5">Absolutely, there is a remarkable Himalayan monk from Southern India, Dr. Swami Bhadraanand, whose extraordinary prophetic abilities have revealed to the world the true power of the sixth sense. In the world of predictions, people widely recognise him as "Indian Nostradamus." However, his predictions have proven to be even more accurate than those of Nostradamus himself.</p>
                             </div>
                         </div>
                     </div>
@@ -67,14 +60,14 @@
             </div>
 
             <div class="col-lg-6">
-                <div class="about-images1" style="position: relative; text-align: center; margin: 20px 0;">
-                    <div class="about-image" style="display: flex; justify-content: center;">
-                        <figure style="display: inline-block; width: 100%;">
-                            <img loading="lazy" decoding="async" src="assets/images/Gallery/who-we-are/spiritual-classes-1.jpg" alt="Swami Bhadraanand" style="width:100%; border-radius: 13px;">
+                <div class="about-images1 our-guru-s6">
+                    <div class="about-image our-guru-s7">
+                        <figure class="our-guru-s8">
+                            <img class="our-guru-s9" loading="lazy" decoding="async" src="assets/images/gallery/our-guru/swami-bhadraanand-spiritual-class.webp" alt="Swami Bhadraanand, founder of Bhagavad Karma, with hands folded in prayer" width="900" height="608">
                         </figure>
                     </div>
-                    <div style="margin-top: 15px; text-align: center; font-style: italic;">
-                        <h5><em>The Mystic Seer who thinks about your future and who talks and acts unbiasedly about your needs.</em></h5>
+                    <div class="our-guru-s10">
+                        <p class="guru-caption"><em>The Mystic Seer who thinks about your future and who talks and acts unbiasedly about your needs.</em></p>
                     </div>
                 </div>
             </div>
@@ -91,7 +84,7 @@
             <div class="col-lg-12 order-lg-2 order-1">
                 <div class="what-we-content">
                     <div class="section-title">
-                        <h3 class="wow fadeInUp">prophetic vision</h3>
+                        <span class="section-sub-title wow fadeInUp">prophetic vision</span>
                         <h2 class="text-anime-style-2" data-cursor="-opaque">Unlocking the Secrets of <span>Mysticism and the Sixth Sense</span></h2>
                     </div>
 
@@ -107,18 +100,18 @@
 <!-- ════════════════════════════════════════════
      SECTION: AWARDS & RECOGNITION
      ════════════════════════════════════════════ -->
-<div class="why-choose-us" style="background: var(--bg-color-1);">
+<div class="why-choose-us our-guru-s11">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-5">
                 <div class="section-title">
-                    <h3 class="wow fadeInUp">awards & recognition</h3>
+                    <span class="section-sub-title wow fadeInUp">awards & recognition</span>
                     <h2 class="text-anime-style-2" data-cursor="-opaque">Prestigious <span>Honours & Recognition</span></h2>
-                    <p class="wow fadeInUp" data-wow-delay="0.2s" style="margin-top:15px;">In recognition of his predictions, Swami Bhadraanand had received several prestigious honours.</p>
+                    <p class="wow fadeInUp our-guru-s12" data-wow-delay="0.2s">In recognition of his predictions, Swami Bhadraanand had received several prestigious honours.</p>
                 </div>
                 <div class="award-main-img wow fadeInUp mb-3" data-wow-delay="0.3s">
-                    <figure class="image-anime" style="margin:0;">
-                        <img loading="lazy" decoding="async" src="assets/images/Gallery/OUR GURU/6.png" alt="Awards" style="width:100%;border-radius:16px;">
+                    <figure class="image-anime our-guru-s13">
+                        <img class="our-guru-s14" loading="lazy" decoding="async" src="assets/images/gallery/our-guru/swami-bhadraanand-award-ceremony.webp" alt="Swami Bhadraanand receiving an award on stage" width="1536" height="1024">
                     </figure>
                 </div>
             </div>
@@ -127,7 +120,7 @@
                     <div class="col-md-6 col-6 wow fadeInUp mb-3" data-wow-delay="0.1s">
                         <div class="award-3col-card">
                             <!-- <div class="award-3col-icon">
-                                <img loading="lazy" decoding="async" src="assets/images/Gallery/OUR GURU/9._Our_Guru.png" alt="Mother Teresa">
+                                <img loading="lazy" decoding="async" src="assets/images/icons/mysticism-sixth-sense-icon.webp" alt="Mother Teresa">
                             </div> -->
                             <h3>Mother Teresa Award</h3>
                             <p>For the accurate forecast of the 2004 tsunami, Kerala Fisheries Minister Dominic Presentation honoured Swami Bhadraanand.</p>
@@ -184,7 +177,7 @@
             <div class="col-lg-12 order-lg-2">
                 <div class="who-we-are-content">
                     <div class="section-title">
-                        <h3 class="wow fadeInUp">a glimpse into his life</h3>
+                        <span class="section-sub-title wow fadeInUp">a glimpse into his life</span>
                         <h2 class="text-anime-style-2" data-cursor="-opaque">A Glimpse into the Life of <span>Dr. Swami Bhadraanand</span></h2>
                         <p class="wow fadeInUp" data-wow-delay="0.2s">Swami Bhadraanand is not just a mystic monk; he is a spiritual luminary incarnated to restore the timeless principles of <strong>Sanathana Dharma</strong> in the tumultuous age of Kali Yuga.</p>
                     </div>
@@ -192,7 +185,7 @@
                     <div class="who-we-are-body">
                         <div class="we-are-item wow fadeInUp" data-wow-delay="0.4s">
                             <div class="icon-box">
-                                <img loading="lazy" decoding="async" src="assets/images/Gallery/OUR GURU/1._Our_Guru.png" alt="Simplicity">
+                                <img loading="lazy" decoding="async" src="assets/images/icons/profound-simplicity-icon.webp" alt="Profound simplicity icon" width="500" height="500">
                             </div>
                             <div class="we-are-item-content">
                                 <h3>A Man of Profound Simplicity</h3>
@@ -202,7 +195,7 @@
 
                         <div class="we-are-item wow fadeInUp" data-wow-delay="0.6s">
                             <div class="icon-box">
-                                <img loading="lazy" decoding="async" src="assets/images/Gallery/OUR GURU/2._Our_Guru.png" alt="Legacy">
+                                <img loading="lazy" decoding="async" src="assets/images/icons/sacred-legacy-icon.webp" alt="Sacred legacy icon" width="500" height="500">
                             </div>
                             <div class="we-are-item-content">
                                 <h3>Sacred Legacy of Revered Sages</h3>
@@ -212,7 +205,7 @@
 
                         <div class="we-are-item wow fadeInUp" data-wow-delay="0.6s">
                             <div class="icon-box">
-                                <img loading="lazy" decoding="async" src="assets/images/Gallery/OUR GURU/4._Our_Guru.png" alt="Predictor">
+                                <img loading="lazy" decoding="async" src="assets/images/icons/future-predictor-icon.webp" alt="Future predictor icon" width="500" height="500">
                             </div>
                             <div class="we-are-item-content">
                                 <h3>World's Most Accurate Future Predictor</h3>
@@ -222,7 +215,7 @@
 
                         <div class="we-are-item wow fadeInUp" data-wow-delay="0.6s">
                             <div class="icon-box">
-                                <img loading="lazy" decoding="async" src="assets/images/Gallery/OUR GURU/8._Our_Guru.png" alt="Service">
+                                <img loading="lazy" decoding="async" src="assets/images/icons/selfless-service-icon.webp" alt="Selfless service icon" width="500" height="500">
                             </div>
                             <div class="we-are-item-content">
                                 <h3>Embodiment of Selfless Service</h3>
@@ -245,7 +238,7 @@
             <div class="col-lg-6">
                 <div class="our-approach-content">
                     <div class="section-title">
-                        <h3 class="wow fadeInUp">legendary tradition</h3>
+                        <span class="section-sub-title wow fadeInUp">legendary tradition</span>
                         <h2 class="text-anime-style-2" data-cursor="-opaque">Beacon of Hope & <span>Spiritual Legacy</span></h2>
                     </div>
 
@@ -259,7 +252,7 @@
             </div>
 
             <div class="col-lg-6">
-            <img loading="lazy" decoding="async" src="assets/images/Gallery/OUR GURU/8.jpeg" alt="Legacy" style="width:100%;height:500px;object-fit:contain;">
+            <img class="our-guru-s15" loading="lazy" decoding="async" src="assets/images/gallery/our-guru/swami-bhadraanand-portrait.webp" alt="Portrait of Swami Bhadraanand wearing rudraksha beads" width="1920" height="1920">
             </div>
         </div>
     </div>
@@ -268,20 +261,20 @@
 <!-- ════════════════════════════════════════════
      SECTION: QUICK FACTS
      ════════════════════════════════════════════ -->
-<div class="about-us" style="background: var(--bg-color-1);">
+<div class="about-us our-guru-s11">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
                 <div class="about-us-content">
                     <div class="section-title text-center">
-                        <h3 class="wow fadeInUp">quick facts</h3>
+                        <span class="section-sub-title wow fadeInUp">quick facts</span>
                         <h2 class="text-anime-style-2" data-cursor="-opaque">Mystic Kriya & <span>Spiritual Mastery</span></h2>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row" style="margin-top: 30px;">
+        <div class="row our-guru-s16">
             <div class="col-lg-6">
                 <div class="about-content-body">
                     <div class="about-benefit-item wow fadeInUp" data-wow-delay="0.2s">
@@ -347,7 +340,7 @@
               <text x="60" y="66" text-anchor="middle" [attr.font-size]="item.id === 'hours' ? 18 : 22" font-weight="600" fill="#333">{{ formatValue(item.currentValue) }}</text>
             </svg>
           </div>
-          <h4 class="ach-label">{{ item.label }}</h4>
+          <h3 class="ach-label">{{ item.label }}</h3>
         </div>
       </div>
     </div>
@@ -357,26 +350,26 @@
 <!-- ════════════════════════════════════════════
      SECTION: ENIGMATIC SWAMI OF THE SOUTH
      ════════════════════════════════════════════ -->
-<div class="who-we-are" style="background: var(--bg-color-1);">
+<div class="who-we-are our-guru-s11">
     <div class="container">
         <div class="row">
             <div class="col-lg-12 text-center">
                 <div class="who-we-are-content">
                     <div class="section-title">
-                        <h3 class="wow fadeInUp" style="color: var(--accent-color);">the guru's words</h3>
-                        <h2 class="text-anime-style-2" data-cursor="-opaque" style="font-size: 32px;">An Enigmatic, Unmatched <span>Swami Of The South</span></h2>
-                        <h4 style="margin: 20px 0; color: var(--heading-color); font-weight: 700;">His name may be familiar, but his story remains unknown. A Mysterious Seer And His Unbelievable Life</h4>
+                        <span class="section-sub-title wow fadeInUp our-guru-s17">the guru's words</span>
+                        <h2 class="text-anime-style-2 our-guru-s18" data-cursor="-opaque">An Enigmatic, Unmatched <span>Swami Of The South</span></h2>
+                        <p class="our-guru-s19 guru-tagline">His name may be familiar, but his story remains unknown. A Mysterious Seer And His Unbelievable Life</p>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="row" style="margin-top: 20px;">
+        <div class="row our-guru-s20">
             <div class="col-lg-10 offset-lg-1">
                 <div class="section-title">
-                    <p style="font-style: italic; font-size: 16px; line-height: 1.8; color: var(--text-color);">
+                    <p class="our-guru-s21">
                         "First, the ignorant will reject your knowledge, and then those who reject you will come behind you. You will have to overcome many trials, and those experiences will make you a strong fighter. No one can destroy you, and those who try to destroy you will be destroyed themselves. Because it is the sages who have sent you on this earth to establish dharma, the deities will come to your side to help you in various forms. A great nation awaits your service; you go and protect your dharma; that is the guru Dakshina that you are giving to me."
                     </p>
-                    <p style="font-size: 14px; color: var(--text-color);">— Swami Bhadraanand remained silent for a while and meditated for several hours, and finally, after bowing his head at the feet of his Guru, he returned to his native land. These words are from Swami Bhadraanand's autobiography; just wait to learn about Swami's unspeakable life story.</p>
+                    <p class="our-guru-s22">— Swami Bhadraanand remained silent for a while and meditated for several hours, and finally, after bowing his head at the feet of his Guru, he returned to his native land. These words are from Swami Bhadraanand's autobiography; just wait to learn about Swami's unspeakable life story.</p>
                 </div>
             </div>
         </div>
@@ -386,14 +379,14 @@
 <!-- ════════════════════════════════════════════
      SECTION: THE UNTOLD STORY
      ════════════════════════════════════════════ -->
-<div class="about-us" style="padding-top: 0;">
+<div class="about-us our-guru-s23">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6">
-                <div class="about-images1" style="position: relative; text-align: center; margin: 20px 0;">
-                    <div class="about-image" style="display: flex; justify-content: center;">
-                        <figure style="display: inline-block; width: 100%;">
-                            <img loading="lazy" decoding="async" src="assets/images/Gallery/OUR GURU/325135771_994203244877823_1989564941147859799_n.jpg.jpeg" alt="Full story" style="width:100%;border-radius:13px;max-width:100%;height:700px;object-fit:cover;">
+                <div class="about-images1 our-guru-s6">
+                    <div class="about-image our-guru-s7">
+                        <figure class="our-guru-s8">
+                            <img class="our-guru-s24" loading="lazy" decoding="async" src="assets/images/gallery/our-guru/swami-bhadraanand-public-event.webp" alt="Swami Bhadraanand seated at a public event" width="1920" height="1280">
                         </figure>
                     </div>
                 </div>
@@ -401,31 +394,31 @@
             <div class="col-lg-6">
                 <div class="about-us-content">
                     <div class="section-title">
-                        <h3 class="wow fadeInUp">the untold story</h3>
+                        <span class="section-sub-title wow fadeInUp">the untold story</span>
                         <h2 class="text-anime-style-2" data-cursor="-opaque">A Mysterious Seer And His <span>Unbelievable Life</span></h2>
                     </div>
                     <div class="about-content-body">
                         <div class="about-benefit-item wow fadeInUp" data-wow-delay="0.2s">
-                            <div class="about-benefit-item-content" style="width: 100%;">
+                            <div class="about-benefit-item-content our-guru-s25">
                                 <h3>An Unambitious, Mystic Modern Monk</h3>
-                                <p style="width: 100%;">Swami Bhadraanand is an unambitious, mystic modern monk who is incarnated to re-establish Sanathana Dharma in Kali Yuga. Swami is a seer, an egalitarian, a philanthropist, the voice of the marginalised, and a hardcore nationalist.</p>
+                                <p class="our-guru-s25">Swami Bhadraanand is an unambitious, mystic modern monk who is incarnated to re-establish Sanathana Dharma in Kali Yuga. Swami is a seer, an egalitarian, a philanthropist, the voice of the marginalised, and a hardcore nationalist.</p>
                             </div>
                         </div>
                         <div class="about-benefit-item wow fadeInUp" data-wow-delay="0.4s">
-                            <div class="about-benefit-item-content" style="width: 100%;">
+                            <div class="about-benefit-item-content our-guru-s25">
                                 <h3>The Rise of a Seer</h3>
                                 <p>The rise of this seer was in the southern part of India, where Adi Shankaracharya and Jagad Guru Sree Narayanan, who incarnated for the good of the world, were born. Moreover, Swami is also renowned for being the world's most accurate future predictor, an aura expert, a spiritual lifestyle mentor, a photographer, and a trusted advisor to numerous influential figures in business and politics.</p>
                             </div>
                         </div>
                         <div class="about-benefit-item wow fadeInUp" data-wow-delay="0.6s">
-                            <div class="about-benefit-item-content" style="width: 100%;">
+                            <div class="about-benefit-item-content our-guru-s25">
                                 <h3>The Only Monk Fighting for Dharma</h3>
                                 <p>Swami Bhadraanand is the only monk in South India who is fighting hard without any salary, pension, or trust fund as part of his mission to enforce dharma against social evils like the drug mafia and anti-national terrorist movements. And this mystic monk is a part of that legendary ascetic tradition that saved our India from invaders 100 years ago.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="about-content-btn wow fadeInUp" data-wow-delay="0.8s" style="text-align: center;">
-                        <a href="https://swamiofthesouth.in/about-swami-bhadraanand/" target="_blank" class="btn-default">To Learn His Unbelievable Mystic Life, Click Here</a>
+                    <div class="about-content-btn wow fadeInUp our-guru-s26" data-wow-delay="0.8s">
+                        <a href="https://swamiofthesouth.in/about-swami-bhadraanand/" target="_blank" rel="noopener" class="btn-default">To Learn His Unbelievable Mystic Life, Click Here</a>
                     </div>
                 </div>
             </div>
@@ -433,144 +426,4 @@
     </div>
 </div>
 
-<style>
-
-@media (max-width:600px) {
-    #cardresponsive{
-        flex-direction: column;
-    }
-    .col-6{
-        width: 100% !important;
-    }
-    .about-image img{
-        object-fit: cover;
-    }
-}
-
-    .ach-card {
-        background: #ffffff;
-        border-radius: 20px;
-        padding: 45px 30px 35px;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.06);
-        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        border: 1px solid rgba(0,0,0,0.04);
-    }
-    .ach-card:hover {
-        transform: translateY(-12px);
-        box-shadow: 0 25px 60px rgba(0,0,0,0.12);
-    }
-    .ach-icon-circle {
-        width: 85px;
-        height: 85px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 22px;
-        transition: transform 0.35s ease;
-    }
-    .ach-card:hover .ach-icon-circle {
-        transform: scale(1.12) rotate(5deg);
-    }
-    .ach-number {
-        font-size: 50px;
-        font-weight: 800;
-        color: var(--heading-color);
-        line-height: 1;
-        margin-bottom: 10px;
-        font-family: 'Playfair Display', Georgia, serif;
-    }
-    .ach-label {
-        font-size: 17px;
-        font-weight: 700;
-        color: var(--heading-color);
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        margin: 0;
-    }
-    @media (max-width: 768px) {
-        .ach-number { font-size: 40px; }
-        .ach-card { padding: 30px 20px 25px; }
-    }
-
-    /* ===== 3-COL AWARD CARDS ===== */
-    .award-main-img {
-        margin-top: 20px;
-    }
-    .award-3col-card {
-        background: #ffffff;
-        border-radius: 14px;
-        padding: 28px 18px 22px;
-        text-align: center;
-        box-shadow: 0 6px 25px rgba(0,0,0,0.06);
-        transition: all 0.4s ease;
-        border: 1px solid rgba(0,0,0,0.04);
-        height: 100%;
-    }
-    .award-3col-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 15px 45px rgba(0,0,0,0.12);
-        border-color: var(--accent-color);
-    }
-    .award-3col-icon {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        background: var(--bg-color-1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 14px;
-        padding: 14px;
-        transition: background 0.3s ease, transform 0.4s ease;
-    }
-    .award-3col-card:hover .award-3col-icon {
-        background: var(--accent-color);
-        transform: scale(1.1) rotate(5deg);
-    }
-    .award-3col-icon img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        filter: brightness(0) saturate(100%) invert(38%) sepia(98%) saturate(400%) hue-rotate(340deg);
-        transition: filter 0.3s ease;
-    }
-    .award-3col-card:hover .award-3col-icon img {
-        filter: brightness(0) invert(1);
-    }
-    .award-3col-card h3 {
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--heading-color);
-        margin-bottom: 8px;
-        transition: color 0.3s ease;
-    }
-    .award-3col-card:hover h3 {
-        color: var(--accent-color);
-    }
-    .award-3col-card p {
-        font-size: 13px;
-        line-height: 1.7;
-        color: var(--text-color);
-        margin: 0;
-    }
- 
-    @media (max-width: 992px) {
-        .award-main-img {
-            margin-bottom: 30px;
-        }
-    }
-    @media (max-width: 576px) {
-        .award-3col-card {
-            padding: 20px 14px 18px;
-        }
-        .award-3col-icon {
-            width: 50px;
-            height: 50px;
-            padding: 12px;
-        }
-        .award-3col-card h3 {
-            font-size: 14px;
-        }
-    }
-</style>
+<!-- (component styles that were embedded here now live in our-guru.css) -->

@@ -1,0 +1,27 @@
+
+
+/* ── Extracted from inline style="" attributes in physical-wellness.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.physical-wellness-s1 {
+  background-image: url('/assets/images/gallery/services/group-yoga-class-ashram.webp') !important;
+}
+.physical-wellness-s2 {
+  position: relative !important;
+  border: 1px solid var(--divider-color) !important;
+  background: var(--white-color) !important;
+  border-radius: 30px !important;
+  height: calc(100% - 30px) !important;
+  margin-bottom: 30px !important;
+  padding: 30px 25px !important;
+  overflow: hidden !important;
+  padding-top: 20px !important;
+}
+.physical-wellness-s3 {
+  height: 100% !important;
+  border-radius: 10px !important;
+  width: 100% !important;
+}

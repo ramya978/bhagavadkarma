@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Wisdom } from './wisdom';
+import { WisdomComponent } from './wisdom';
 
-describe('Wisdom', () => {
-  let component: Wisdom;
-  let fixture: ComponentFixture<Wisdom>;
+describe('WisdomComponent', () => {
+  let component: WisdomComponent;
+  let fixture: ComponentFixture<WisdomComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Wisdom],
+      imports: [WisdomComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Wisdom);
+    fixture = TestBed.createComponent(WisdomComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

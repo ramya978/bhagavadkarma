@@ -22,7 +22,7 @@
   <div class="container">
 
     <div class="section-title">
-      <h3 class="wow fadeInUp">Our Products</h3>
+      <span class="section-sub-title wow fadeInUp">Our Products</span>
       <h2 class="text-anime-style-2" data-cursor="-opaque">
         {{ pageTitle() }} <span>Products</span>
       </h2>
@@ -38,7 +38,7 @@
       <aside class="store-sidebar">
 
         <div class="filter-box">
-          <h4>💰 Price Range</h4>
+          <h3>💰 Price Range</h3>
           <input
             type="range"
             min="0"
@@ -54,7 +54,7 @@
         </div>
 
         <div class="filter-box">
-          <h4>📂 Category</h4>
+          <h3>📂 Category</h3>
           <label class="check-label">
             <input
               type="checkbox"
@@ -94,7 +94,7 @@
         </div>
 
         <div class="filter-box">
-          <h4>🔀 Sort By</h4>
+          <h3>🔀 Sort By</h3>
           <select class="filter-select" [value]="selectedSort()" (change)="onSortChange($event)">
             <option value="default">Default</option>
             <option value="lowToHigh">Price: Low → High</option>
@@ -124,7 +124,7 @@
 
           @if (filteredProducts().length === 0) {
             <div class="col-12 text-center py-5">
-              <p style="font-size:18px; color:#888;">No products found.</p>
+              <p class="all-products-s1">No products found.</p>
             </div>
           }
 
@@ -133,7 +133,7 @@
               <div class="store-product-card">
 
                 <div class="store-product-image">
-                  <a (click)="viewDetails(p)" style="cursor:pointer;">
+                  <a class="all-products-s2" (click)="viewDetails(p)">
                     <img decoding="async" [src]="p.image" [alt]="p.name" loading="lazy">
                   </a>
                   <span class="product-badge" [class]="p.badgeClass">{{ p.badge }}</span>
@@ -176,7 +176,7 @@
         @if (totalPages() > 1) {
           <div class="pagination-wrapper">
             <button
-              class="page-btn" style="padding:12px;"
+              class="page-btn all-products-s3"
               [disabled]="currentPage() === 1"
               (click)="changePage(currentPage() - 1)">
               Prev
@@ -192,7 +192,7 @@
             }
 
             <button
-              class="page-btn" style="padding:12px;"
+              class="page-btn all-products-s3"
               [disabled]="currentPage() === totalPages()"
               (click)="changePage(currentPage() + 1)">
               Next

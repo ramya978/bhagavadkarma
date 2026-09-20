@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PanchaAnga } from './pancha-anga';
+import { PanchaAngaComponent } from './pancha-anga';
 
-describe('PanchaAnga', () => {
-  let component: PanchaAnga;
-  let fixture: ComponentFixture<PanchaAnga>;
+describe('PanchaAngaComponent', () => {
+  let component: PanchaAngaComponent;
+  let fixture: ComponentFixture<PanchaAngaComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PanchaAnga],
+      imports: [PanchaAngaComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PanchaAnga);
+    fixture = TestBed.createComponent(PanchaAngaComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

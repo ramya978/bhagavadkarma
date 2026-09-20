@@ -1,4 +1,43 @@
-
+/* ══ Brand fonts — self-hosted ═════════════════════════════════════════════
+   Previously loaded from fonts.googleapis.com + fonts.gstatic.com (two extra
+   DNS/TLS connections and a render-blocking stylesheet). These are the SAME
+   woff2 files, family names, unicode ranges and font-display that Google
+   served, so text renders identically — just sooner. Fonts are SIL Open Font
+   License (see src/assets/fonts/README.md).
+   Root-relative url(/assets/…) paths are left untouched by the Angular build,
+   so they match the <link rel="preload"> tags in index.html exactly. */
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/marcellus-latin-ext-400.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/marcellus-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/assets/fonts/sora-latin-ext-variable.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/assets/fonts/sora-latin-variable.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
  .product-details-page { padding: 80px 0 100px; }
 
@@ -900,4 +939,172 @@ a{
    support simply keep the old behaviour (no breakage). */
 main#main-content:not(:has(router-outlet ~ *)) {
   min-height: 100vh;
+}
+
+/* ══ Section sub-titles ("eyebrows") ═══════════════════════════════════════
+   The small uppercase label above each section heading ("ABOUT US",
+   "SERVICES" …) used to be an <h3>. It is decoration, not a heading, and it
+   sat ABOVE the section's <h2>/<h1>, so every page's outline skipped levels
+   (h1 → h3 → h2) — an accessibility error that also muddies the heading
+   structure search and AI engines read. It is now <span class="section-sub-title">
+   and these rules replicate every theme rule that styled `.section-title h3`
+   (custom.css lines 438, 922, 932 and 5009), so it looks exactly the same. */
+.section-title .section-sub-title {
+  display: inline-block;
+  position: relative;
+  font-family: var(--default-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6em;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  background-position: left center;
+  background-size: 18px auto;
+  margin-bottom: 10px;
+}
+.hero-content .section-title .section-sub-title {
+  color: var(--white-color);
+  margin-bottom: 30px;
+}
+@media only screen and (max-width: 991px) {
+  .hero-content .section-title .section-sub-title {
+    margin-bottom: 20px;
+  }
+}
+
+/* ══ Accessibility helpers (invisible unless used) ═════════════════════════ */
+
+/* "Skip to main content" — off-screen until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100000;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--accent-color);
+  color: var(--white-color);
+  font-weight: 600;
+  outline: 2px solid var(--accent-secondary-color);
+  outline-offset: 2px;
+}
+/* <main tabindex="-1"> is only focused programmatically by the skip link. */
+#main-content:focus {
+  outline: none;
+}
+
+/* Footer "Cookie settings" (rendered only when analytics is configured). */
+.footer-consent-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 6px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--white-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ══ Image dimensions (CLS) ════════════════════════════════════════════════
+   Every static <img> now carries width/height attributes equal to the file's
+   real size, so the browser reserves the correct space before it downloads
+   (no layout shift). The HTML height attribute would otherwise act as a fixed
+   pixel height wherever theme CSS sets only a width (e.g. width:100%).
+   :where() has zero specificity, so every existing theme rule that sets a
+   height still wins exactly as before — this only restores "auto" where no
+   rule sets one, i.e. the rendering the images had before the attributes. */
+:where(img[width][height]) {
+  height: auto;
+}
+
+/* ══ Preloader safety net (prerendered pages) ══════════════════════════════
+   Pages are prerendered to static HTML with the loading screen on top; the
+   App component removes it on the first browser render. If JavaScript fails
+   or is disabled, hide it after 8 s so the prerendered content is never
+   trapped behind the overlay (index.html also hides it for <noscript>). */
+.preloader {
+  animation: bk-preloader-failsafe 0s linear 8s forwards;
+}
+@keyframes bk-preloader-failsafe {
+  to { visibility: hidden; opacity: 0; pointer-events: none; }
+}
+
+/* Logo inside the preloader (moved from an inline style attribute in
+   index.html — identical declarations). */
+#loading-icon .logo {
+  filter: brightness(0) invert(1);
+  width: 49px;
+  height: auto;
+}
+
+/* ══ Heading-level parity (HTML5 outline fix) ══════════════════════════════
+   Some headings were re-levelled so each page reads h1 → h2 → h3 without
+   skipping. The rules below are exact clones of the theme rules that styled
+   the old tag, retargeted at the new tag (same @media), so nothing looks
+   different. */
+/* parity for <h2> (was <h3>) — cloned from assets/css/custom.css: .page-catagery-list h3 */
+.page-catagery-list h2 {
+  font-size: 20px;
+  text-transform: capitalize;
+  border-bottom: 1px solid var(--divider-color);
+  padding: 30px;
+}
+
+/* parity for <h2> (was <h3>) — cloned from assets/css/custom.css: .page-catagery-list h3, .page-catagery-list ul */
+@media only screen and (max-width: 991px) {
+  .page-catagery-list h2 {
+    padding: 20px;
+  }
+}
+
+/* parity for <h2> (was <h3>) — cloned from assets/css/custom.css: .page-catagery-list h3 */
+@media only screen and (max-width: 767px) {
+  .page-catagery-list h2 {
+    font-size: 18px;
+    padding: 15px 20px;
+  }
+}
+
+/* parity for <h2> (was <h3>) — cloned from assets/css/custom.css: .service-content h3 */
+.service-content h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* parity for <h2> (was <h3>) — cloned from assets/css/custom.css: .service-content h3 a */
+.service-content h2 a {
+  color: inherit;
+}
+
+/* parity for <h2> (was <h3>) — cloned from assets/css/custom.css: .service-item:hover .service-content p, .service-item:hover .service-content h3 */
+.service-item:hover .service-content h2 {
+  color: var(--white-color);
+}
+
+/* parity for <h2> (was <h3>) — cloned from assets/css/custom.css: .service-content h3 */
+@media only screen and (max-width: 991px) {
+  .service-content h2 {
+    margin-bottom: 10px;
+  }
+}
+
+/* parity for <h2> (was <h3>) — cloned from assets/css/custom.css: .service-content h3 */
+@media only screen and (max-width: 767px) {
+  .service-content h2 {
+    font-size: 18px;
+  }
 }

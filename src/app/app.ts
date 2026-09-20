@@ -1,18 +1,22 @@
 import {
   Component, OnInit, OnDestroy, HostListener,
-  inject, signal, computed, ChangeDetectorRef, effect
+  inject, signal, computed, ChangeDetectorRef, effect,
+  afterNextRender, PLATFORM_ID, DOCUMENT
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet, RouterLink, Router } from '@angular/router';
 import { CartService } from './services/cart';
 import { AuthService } from './services/auth';
 import { SeoService } from './services/seo';
+import { AnalyticsService } from './services/analytics';
+import { ConsentBannerComponent } from './components/consent-banner/consent-banner';
 import { FormsModule } from '@angular/forms';
 import { CartItem } from './Models/product.model';
 import { RAZORPAY_KEY } from './payment.config';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, FormsModule],
+  imports: [RouterOutlet, RouterLink, FormsModule, ConsentBannerComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -20,9 +24,13 @@ export class App implements OnInit, OnDestroy {
 
   cartService = inject(CartService);
   authService = inject(AuthService);
+  readonly analytics = inject(AnalyticsService);
   private router = inject(Router);
   private cdr    = inject(ChangeDetectorRef);
   private seo    = inject(SeoService);
+  private readonly doc = inject(DOCUMENT);
+  /** False during build-time prerendering (no window/localStorage there). */
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   isMenuOpen = signal(false);
 
@@ -32,7 +40,8 @@ export class App implements OnInit, OnDestroy {
     document.body.classList.toggle('mobile-menu-open', next);
   }
 
-  toggleSubmenu(event: MouseEvent) {
+  /** Opens/closes a mobile submenu. Accepts mouse and keyboard (Enter/Space) events. */
+  toggleSubmenu(event: Event) {
     event.preventDefault();
     const li = (event.currentTarget as HTMLElement)?.closest('li');
     if (li) li.classList.toggle('open');
@@ -151,19 +160,40 @@ export class App implements OnInit, OnDestroy {
     // Start dynamic per-route SEO (title, meta, canonical, OG, JSON-LD).
     // Head-only side effects — does not affect the rendered UI.
     this.seo.init();
+    // GA4/GTM + Consent Mode v2 — does nothing until an ID is configured.
+    this.analytics.init();
 
     effect(() => {
       const cart = this.cartService.cart();
       this.cartCount.set(cart.reduce((s, x) => s + x.qty, 0));
     });
+
+    // First browser render finished (after hydration of the prerendered page):
+    //  1. remove the loading screen — the same moment Angular used to replace
+    //     the preloader markup inside <app-root> before prerendering existed;
+    //  2. tell the theme script (function.js) to start WOW.js animations, so
+    //     elements still animate when the visitor first sees them.
+    afterNextRender(() => {
+      this.doc.querySelector('.preloader')?.remove();
+      this.doc.defaultView?.dispatchEvent(new Event('bk:app-ready'));
+    });
   }
 
   ngOnInit() {
-    window.addEventListener('scroll', this.onScroll);
+    if (this.isBrowser) window.addEventListener('scroll', this.onScroll);
+  }
+
+  /** Skip link: move focus to the page content (plain #hash links would
+   *  resolve against <base href="/"> and navigate to the home page). */
+  skipToContent(event: Event) {
+    event.preventDefault();
+    const main = this.doc.getElementById('main-content');
+    main?.focus();
+    main?.scrollIntoView();
   }
 
   ngOnDestroy() {
-    window.removeEventListener('scroll', this.onScroll);
+    if (this.isBrowser) window.removeEventListener('scroll', this.onScroll);
     clearInterval(this.countdownTimer);
     clearTimeout(this.toastTimer);
     clearTimeout(this.toast1Timer);
@@ -437,7 +467,7 @@ export class App implements OnInit, OnDestroy {
       currency:    'INR',
       name:        'Swami Of The South',
       description: desc,
-      image:       'assets/images/logo_1.webp',
+      image:       'assets/images/logo/bhagavad-karma-logo-512.png', // was the theme demo logo ("Restraint.")
       prefill:     { name, email, contact: phone.replace(/\s+/g, '') },
       notes:       { address, items: desc },
       theme:       { color: '#4a6741' },

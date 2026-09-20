@@ -12,3 +12,77 @@
     opacity: 1;
   }
 }
+
+/* ── Extracted from inline style="" attributes in appontment.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.appontment-s1 {
+  background-image: url('/assets/images/banners/book-appointment-banner.webp') !important;
+}
+.appontment-s2 {
+  color: #d33 !important;
+  font-size: 13px !important;
+  margin-top: 6px !important;
+}
+.appontment-s3 {
+  position: fixed !important;
+  bottom: 32px !important;
+  right: 32px !important;
+  background: white !important;
+  color: black !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+  min-width: 300px !important;
+  max-width: 360px !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25) !important;
+  z-index: 99999 !important;
+  overflow: hidden !important;
+}
+.appontment-s4 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 14px 18px !important;
+}
+.appontment-s5 {
+  font-size: 18px !important;
+  color: white !important;
+}
+.appontment-s6 {
+  flex: 1 !important;
+}
+.appontment-s7 {
+  font-size: 11px !important;
+  color: black !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 2px !important;
+  font-weight: 500 !important;
+}
+.appontment-s8 {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #3d493a !important;
+  line-height: 1.2 !important;
+}
+.appontment-s9 {
+  font-size: 11px !important;
+  color: black !important;
+  margin-top: 2px !important;
+}
+.appontment-s10 {
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  color: #999 !important;
+  font-size: 14px !important;
+  padding: 4px !important;
+}
+.appontment-s11 {
+  height: 3px !important;
+  background: rgba(255,255,255,0.10) !important;
+}

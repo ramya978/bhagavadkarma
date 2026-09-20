@@ -1,0 +1,14 @@
+@if (analytics.showBanner()) {
+  <aside class="bk-consent" role="dialog" aria-live="polite" aria-labelledby="bk-consent-title" aria-describedby="bk-consent-text">
+    <div class="container bk-consent-inner">
+      <div class="bk-consent-copy">
+        <h2 id="bk-consent-title" class="bk-consent-title">Your privacy</h2>
+        <p id="bk-consent-text">We use cookies to understand how visitors use this site and to improve our programmes. You can accept or decline analytics cookies; the site works either way.</p>
+      </div>
+      <div class="bk-consent-actions">
+        <button type="button" class="btn-default btn-highlighted" (click)="analytics.acceptConsent()">Accept</button>
+        <button type="button" class="btn-default bk-consent-decline" (click)="analytics.rejectConsent()">Decline</button>
+      </div>
+    </div>
+  </aside>
+}

@@ -126,7 +126,7 @@ export class StoreDetailsComponent implements OnInit, OnDestroy {
     id: 1, name: 'Herbal Face Cream', category: 'Skincare',
     badge: 'New', badgeClass: '', price: 799, oldPrice: 999,
     desc: 'Natural herbal cream for glowing, hydrated & healthy skin.',
-    image: 'images/Product/shopping1.webp',
+    image: 'assets/images/Product/shopping1.webp', // fixed: missing assets/ prefix (404)
   };
 
   // ── Computed ──────────────────────────────────────────────
@@ -495,7 +495,7 @@ export class StoreDetailsComponent implements OnInit, OnDestroy {
       currency:    'INR',
       name:        'Swami Of The South',
       description: desc,
-      image:       'assets/images/logo_1.webp',
+      image:       'assets/images/logo/bhagavad-karma-logo-512.png', // was the theme demo logo ("Restraint.")
       prefill:     { name, email, contact: phone.replace(/\s+/g, '') },
       notes:       { address, items: desc },
       theme:       { color: '#4a6741' },

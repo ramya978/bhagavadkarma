@@ -23,6 +23,8 @@ export class AuthService {
   userEmail = computed(() => this.userSignal()?.email || '');
 
   private loadUser(): MemberDetails | null {
+    // No browser storage during build-time prerendering.
+    if (typeof localStorage === 'undefined') return null;
     try {
       return JSON.parse(localStorage.getItem(this.USER_KEY) || 'null');
     } catch {
@@ -39,6 +41,7 @@ export class AuthService {
   }
 
   loadMemberDetails(): { fname: string; lname: string; email: string; phone: string; pan?: string } | null {
+    if (typeof localStorage === 'undefined') return null;
     try {
       return JSON.parse(localStorage.getItem(this.MEMBER_KEY) || 'null');
     } catch {

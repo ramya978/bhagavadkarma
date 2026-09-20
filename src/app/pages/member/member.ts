@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { AuthService } from '../../services/auth';
+import { AnalyticsService } from '../../services/analytics';
 
 interface MemberPayload {
   firstName: string;
@@ -21,6 +22,7 @@ export class MemberComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
   private http = inject(HttpClient);
+  private analytics = inject(AnalyticsService);
 
   private readonly apiUrl = 'https://bhagavadkarma.org/api/memberRegistration.php';
 
@@ -64,6 +66,7 @@ export class MemberComponent {
           this.setSubmitButtonState(form, false);
 
           if (response.success) {
+            this.analytics.trackSignUp(); // GA4 conversion (no-op until analytics is configured)
             this.completeMembership(fname, lname, email, phone, form);
           } else {
             console.error('API returned success:false', response);

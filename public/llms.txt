@@ -1,59 +1,66 @@
 # Bhagavad Karma
 
-> Bhagavad Karma is a charitable organisation based in Bangalore, Karnataka,
-> India, promoting spiritual awareness, holistic wellness, education, safety
-> and social welfare to uplift mankind. It offers spiritual wellness services,
-> runs social-impact initiatives, and welcomes members, donors and volunteers.
+> Bhagavad Karma (Bhagavad Karma Charitable Organisation) is a charitable organisation in Bangalore, Karnataka, India,
+> founded by the Himalayan monk Swami Bhadraanand. It promotes spiritual awareness, holistic
+> wellness, education and social welfare through spiritual wellness services (Aura Mechanism,
+> Mystic Kriya, Inner Hush counselling, Yogic Elements, Vedic Food, Little Diamonds), seva such
+> as Annadanam (Feed a Monk), and social-impact initiatives in agriculture, de-addiction,
+> environment protection, livelihoods and rural self-sufficiency.
 
-This file follows the emerging llms.txt convention: it points AI language
-models and answer engines to the site's key pages so they can retrieve,
-understand and cite Bhagavad Karma accurately.
+This file follows the llms.txt convention: it points AI assistants and answer engines to the
+pages that best answer questions about the organisation, so they can cite it accurately.
 
-- Contact: help@bhagavadkarma.org · +91 89040 72335
-- Location: No 6 CKMR Gardens, New Airport Road, Bangalore 560077, Karnataka, India
+## Key facts
+- Official name: Bhagavad Karma (legal name: Bhagavad Karma Charitable Organisation)
+- Founder and spiritual guide: Dr. Swami Bhadraanand — https://bhagavadkarma.org/our-guru
+- Founder awards: Mother Teresa Award; Social Revolutionary Award — Rotary Club of Mumbai (2019); Doctor of Philosophy — USA (2019); Unique Times Excellency Award for The Prognosticator (2022)
+- Address: No 6 CKMR Gardens, New Airport Road, Bangalore 560077, Karnataka, India
+- Phone: +91 89040 72335 · Email: help@bhagavadkarma.org
+- Website: https://bhagavadkarma.org/
+- Official profiles: https://www.youtube.com/@bhagavadkarma · https://www.facebook.com/bhagavadkarma/ · https://www.instagram.com/bhagavadkarma/
 
-## About
-- [Who We Are](https://bhagavadkarma.org/who-we-are): Mission, values and story of the trust.
-- [Our Guru](https://bhagavadkarma.org/our-guru): The spiritual master guiding the organisation.
-- [Wisdom](https://bhagavadkarma.org/wisdom): Vedic wisdom and spiritual teachings.
+## About the organisation
+- [Our Guru](https://bhagavadkarma.org/our-guru): Meet Swami Bhadraanand, the Himalayan monk who founded Bhagavad Karma — his spiritual journey, awards, predictions and teachings on aura and mystic kriya.
+- [Who We Are](https://bhagavadkarma.org/who-we-are): Who we are: the founders, mission and values behind Bhagavad Karma, a Bangalore charitable organisation uniting spiritual awareness and social welfare.
+- [Wisdom](https://bhagavadkarma.org/wisdom): Explore timeless Vedic wisdom and spiritual teachings from Bhagavad Karma — ancient insights on karma, dharma and mindful living for modern seekers.
 
-## Services (Spiritual Wellness)
-- [Emotional Wellness](https://bhagavadkarma.org/emotional-wellness): Counselling, mindfulness and stress relief.
-- [Physical Wellness](https://bhagavadkarma.org/physical-wellness): Holistic health consultations and guidance.
-- [Spiritual Wellness](https://bhagavadkarma.org/spiritual-wellness): Aura assessment and sacred rituals.
-- [Therapeutic Wellness](https://bhagavadkarma.org/therapeutic-wellness): Energy healing and crystal therapy.
-- [Aura Mechanism](https://bhagavadkarma.org/aura-mechanism): Energy-field assessment and chakra balancing.
-- [Mystic Kriya](https://bhagavadkarma.org/mystic-kriya): Kriya meditation practices.
-- [Little Diamonds](https://bhagavadkarma.org/little-diamonds): Child wellness and youth empowerment.
-- [Inner Hush](https://bhagavadkarma.org/inner-hush): Silence and meditation.
-- [Yogic Elements](https://bhagavadkarma.org/yogic-elements): Yoga practice and elemental balance.
-- [Vedic Food](https://bhagavadkarma.org/vedic-food): Sattvic nutrition and diet guidance.
-- [Maha Vashya Shakthi](https://bhagavadkarma.org/maha-vashya): Sacred spiritual practices.
+## Spiritual wellness services
+- [Aura Mechanism](https://bhagavadkarma.org/aura-mechanism): Understand the Aura Mechanism at Bhagavad Karma — energy-field assessment and chakra balancing that realign your subtle body for wellbeing and clarity.
+- [Emotional Wellness](https://bhagavadkarma.org/emotional-wellness): Emotional wellness at Bhagavad Karma: counselling, mindfulness and stress-relief practices to restore inner balance, calm and emotional resilience.
+- [Inner Hush](https://bhagavadkarma.org/inner-hush): Inner Hush at Bhagavad Karma offers compassionate counselling and guided silence for anxiety, depression, fear and stress, restoring calm and clarity.
+- [Little Diamonds](https://bhagavadkarma.org/little-diamonds): Little Diamonds by Bhagavad Karma nurtures childhood wellness and youth empowerment through values, mindfulness and holistic development programmes.
+- [Maha Vashya Shakthi](https://bhagavadkarma.org/maha-vashya): Discover Maha Vashya Shakthi at Bhagavad Karma — sacred practices rooted in spiritual discipline to cultivate positive influence, focus and harmony.
+- [Mystic Kriya](https://bhagavadkarma.org/mystic-kriya): Mystic Kriya at Bhagavad Karma — ancient kriya meditation techniques for inner transformation, heightened awareness and lasting spiritual growth.
+- [Physical Wellness](https://bhagavadkarma.org/physical-wellness): Physical wellness guidance from Bhagavad Karma — holistic health consultations, lifestyle advice and natural practices for a stronger, healthier body.
+- [Spiritual Wellness](https://bhagavadkarma.org/spiritual-wellness): Spiritual wellness at Bhagavad Karma: aura assessment, sacred rituals and guided practices to deepen inner peace and reconnect with your higher self.
+- [Therapeutic Wellness](https://bhagavadkarma.org/therapeutic-wellness): Therapeutic wellness from Bhagavad Karma — energy healing, crystal therapy and restorative practices that soothe body, mind and spirit naturally.
+- [Vedic Food](https://bhagavadkarma.org/vedic-food): Vedic Food guidance from Bhagavad Karma — traditional sattvic nutrition and mindful eating that nourish the body and support a calm, sattvic mind.
+- [Yogic Elements](https://bhagavadkarma.org/yogic-elements): Yogic Elements at Bhagavad Karma harmonises the five elements through yoga practice, restoring elemental balance for vitality, focus and wellbeing.
 
-## Act for Good
-- [Feed a Monk](https://bhagavadkarma.org/feed-a-monk): Annadanam seva supporting monks.
-- [The Vision in Action](https://bhagavadkarma.org/the-vision-in-action-of-bhagavad-karma): Mission and long-term goals.
-- [Support for Dharma Samrakshana](https://bhagavadkarma.org/support-for-dharma-samrakshana): Preserving dharma and traditions.
-- [Pancha-Anga Karma Vruksham](https://bhagavadkarma.org/pancha-anga-karma-vruksham): The fivefold path of practice.
+## Act for Good (seva)
+- [Feed a Monk](https://bhagavadkarma.org/feed-a-monk): Feed a Monk with Bhagavad Karma: support Annadanam seva that offers sattvic meals to monks and sustains a life of monastic discipline and service.
+- [Pancha-Anga Karma Vruksham](https://bhagavadkarma.org/pancha-anga-karma-vruksham): Pancha-Anga Karma Vruksham by Bhagavad Karma — the fivefold path of spiritual practice that roots daily life in dharma, seva and conscious action.
+- [Support for Dharma Samrakshana](https://bhagavadkarma.org/support-for-dharma-samrakshana): Support for Dharma Samrakshana with Bhagavad Karma — help protect and preserve dharma, sacred traditions and spiritual heritage for generations.
+- [The Vision in Action](https://bhagavadkarma.org/the-vision-in-action-of-bhagavad-karma): The Vision in Action of Bhagavad Karma — our mission and long-term goals to uplift society through spirituality, seva and sustainable social change.
 
-## Social Impact
-- [Environment](https://bhagavadkarma.org/environment): Sustainability and conservation.
-- [Farmer Support](https://bhagavadkarma.org/farmer-support): Empowering farming communities.
-- [Livelihood](https://bhagavadkarma.org/livelihood): Skill development and economic growth.
-- [Rural Healthcare](https://bhagavadkarma.org/rural-healthcare): Health access for rural communities.
-- [Social Support](https://bhagavadkarma.org/social-support): Community welfare and relief.
+## Social impact initiatives
+- [Agriculture Development](https://bhagavadkarma.org/agriculture-development): Agriculture Development by Bhagavad Karma promotes organic farming, soil health, water conservation and farmer training for resilient rural livelihoods.
+- [Community Well-Being](https://bhagavadkarma.org/community-well-being): Community well-being at Bhagavad Karma: legal aid, health and mental-wellness programmes, disaster relief and welfare for women, children and seniors.
+- [De-Addiction Programs](https://bhagavadkarma.org/de-addiction-programs): Bhagavad Karma de-addiction programs combine counselling, mindfulness, spiritual guidance and family support to help people overcome substance abuse.
+- [Environment Protection](https://bhagavadkarma.org/environment-protection): Environment protection at Bhagavad Karma: tree plantation drives, water conservation and ecosystem restoration that build greener, healthier communities.
+- [Farmer Support](https://bhagavadkarma.org/farmer-support): Farmer support from Bhagavad Karma — practical assistance, eco-friendly farming methods, training and resources that help farming families thrive.
+- [Livelihood for All](https://bhagavadkarma.org/livelihood-for-all): Livelihood for All by Bhagavad Karma offers skill development, vocational training and entrepreneurship support for youth, women and artisans.
+- [Rural Self-Sufficiency](https://bhagavadkarma.org/rural-self-sufficiency): Rural self-sufficiency at Bhagavad Karma: sustainable agriculture, renewable energy, water conservation and village enterprises for self-reliant villages.
 
-## Get Involved
-- [News](https://bhagavadkarma.org/news): Latest updates and announcements.
-- [Contact](https://bhagavadkarma.org/contact): Reach the team.
-- [Book an Appointment](https://bhagavadkarma.org/appointment): Schedule a wellness session.
-- [Become a Member](https://bhagavadkarma.org/member): Join the community.
-- [Donate](https://bhagavadkarma.org/donation): Support the mission.
-
-## Store
-- [All Products](https://bhagavadkarma.org/allproducts): Wellness and herbal products.
-- [Skincare](https://bhagavadkarma.org/store/skincare): Herbal and natural skincare.
+## Get involved
+- [Book Appointment](https://bhagavadkarma.org/appointment): Book an appointment with Bhagavad Karma in Bangalore to schedule an aura, counselling or spiritual wellness session at a date and time that suits you.
+- [Donation](https://bhagavadkarma.org/donation): Donate online to Bhagavad Karma and support Annadanam, spiritual education, farmer support and community welfare programmes across India. Pay via Razorpay.
+- [Contact](https://bhagavadkarma.org/contact): Contact Bhagavad Karma at No 6 CKMR Gardens, New Airport Road, Bangalore 560077. Call +91 89040 72335 or email help@bhagavadkarma.org to plan a visit.
+- [News](https://bhagavadkarma.org/news): Press coverage, interviews and video updates about Bhagavad Karma and Swami Bhadraanand from Deccan Herald, Asianet Newsable, Unique Times and more.
+- [Become a Member](https://bhagavadkarma.org/member): Become a member of the Bhagavad Karma community. Join our spiritual family to access programmes, events and a supportive path of seva and growth.
 
 ## Sitemaps
-- [XML Sitemap](https://bhagavadkarma.org/sitemap.xml)
-- [HTML Sitemap](https://bhagavadkarma.org/sitemap)
+- [XML sitemap](https://bhagavadkarma.org/sitemap.xml)
+- [HTML sitemap](https://bhagavadkarma.org/sitemap)
+
+<!-- Auto-generated by scripts/generate-seo-files.mjs on build. Section entry points: /who-we-are, /aura-mechanism, /feed-a-monk, /agriculture-development, /allproducts -->

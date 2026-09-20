@@ -18,21 +18,30 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "outputMode": "static",
             "tsConfig": "tsconfig.app.json",
             "assets": [
-              { "glob": "**/*", "input": "public" },
-              "src/assets"
+              { "glob": "**/*", "input": "public", "ignore": ["**/*.md"] },
+              { "glob": ".htaccess", "input": "public", "output": "." },
+              { "glob": "**/*", "input": "src/assets", "output": "assets", "ignore": ["js/**", "css/**", "webfonts/**", "**/*.md"] }
             ],
             "styles": [
               "src/assets/css/bootstrap.min.css",
-              "src/assets/css/slicknav.min.css",
-              "src/assets/css/swiper-bundle.min.css",
               "src/assets/css/all.min.css",
               "src/assets/css/animate.css",
-              "src/assets/css/magnific-popup.css",
               "src/assets/css/mousecursor.css",
               "src/assets/css/custom.css",
               "src/styles.css"
+            ],
+            "scripts": [
+              { "input": "src/assets/js/jquery-3.7.1.min.js", "bundleName": "app.min" },
+              { "input": "src/assets/js/bootstrap.min.js", "bundleName": "app.min" },
+              { "input": "src/assets/js/SmoothScroll.js", "bundleName": "app.min" },
+              { "input": "src/assets/js/gsap.min.js", "bundleName": "app.min" },
+              { "input": "src/assets/js/magiccursor.js", "bundleName": "app.min" },
+              { "input": "src/assets/js/wow.min.js", "bundleName": "app.min" },
+              { "input": "src/assets/js/function.js", "bundleName": "app.min" }
             ]
           },
           "configurations": {
@@ -45,8 +54,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "16kB",
-                  "maximumError": "24kB"
+                  "maximumWarning": "20kB",
+                  "maximumError": "28kB"
                 }
               ],
               "outputHashing": "all",

@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FarmerSupport } from './farmer-support';
+import { FarmerSupportComponent } from './farmer-support';
 
-describe('FarmerSupport', () => {
-  let component: FarmerSupport;
-  let fixture: ComponentFixture<FarmerSupport>;
+describe('FarmerSupportComponent', () => {
+  let component: FarmerSupportComponent;
+  let fixture: ComponentFixture<FarmerSupportComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FarmerSupport],
+      imports: [FarmerSupportComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(FarmerSupport);
+    fixture = TestBed.createComponent(FarmerSupportComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

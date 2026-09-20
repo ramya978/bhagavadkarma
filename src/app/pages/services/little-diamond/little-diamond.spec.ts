@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LittleDiamond } from './little-diamond';
+import { LittleDiamondComponent } from './little-diamond';
 
-describe('LittleDiamond', () => {
-  let component: LittleDiamond;
-  let fixture: ComponentFixture<LittleDiamond>;
+describe('LittleDiamondComponent', () => {
+  let component: LittleDiamondComponent;
+  let fixture: ComponentFixture<LittleDiamondComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LittleDiamond],
+      imports: [LittleDiamondComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(LittleDiamond);
+    fixture = TestBed.createComponent(LittleDiamondComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

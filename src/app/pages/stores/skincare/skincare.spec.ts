@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Skincare } from './skincare';
+import { SkincareComponent } from './skincare';
 
-describe('Skincare', () => {
-  let component: Skincare;
-  let fixture: ComponentFixture<Skincare>;
+describe('SkincareComponent', () => {
+  let component: SkincareComponent;
+  let fixture: ComponentFixture<SkincareComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Skincare],
+      imports: [SkincareComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Skincare);
+    fixture = TestBed.createComponent(SkincareComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

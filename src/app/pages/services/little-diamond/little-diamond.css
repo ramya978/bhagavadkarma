@@ -1,0 +1,259 @@
+
+
+/* ── Moved from a <style> element in little-diamond.html (block 1) ──
+   Angular already scoped template <style> blocks to this component, so
+   moving the rules here keeps the same selectors, specificity and order. */
+
+  .about-images1:hover .about-image-title h2 {
+    color: var(--accent-color);
+  }
+
+  .ld-article {
+    background: #fff;
+    padding: 70px 0 50px;
+  }
+
+  .ld-article h2.ld-h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #2b1b12;
+    margin-bottom: 14px;
+  }
+
+  .ld-article h3.ld-h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #2b1b12;
+    margin: 22px 0 10px;
+  }
+
+  .ld-article p {
+    font-size: .97rem;
+    line-height: 1.78;
+    color: #4a4035;
+    margin-bottom: 14px;
+  }
+
+  .ld-article img {
+    width: 100%;
+    border-radius: 14px;
+    margin: 10px 0;
+  }
+
+  .ld-blockquote {
+    border-left: 4px solid #b8860b;
+    background: #fdf8ee;
+    padding: 14px 20px;
+    border-radius: 0 10px 10px 0;
+    margin: 20px 0;
+    font-style: italic;
+    font-size: .97rem;
+    color: #5c4a28;
+  }
+
+  .ld-warning {
+    background: #fff8e159;
+    border: 1.5px solid #d4a017;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: .92rem;
+    color: #6b4c00;
+  }
+
+  .ld-warning strong {
+    color: #b8860b;
+    display: block;
+    margin-bottom: 6px;
+    line-height: 28px;
+  }
+
+  .ld-highlight-card {
+    background: #1a3a2a0a;
+    border-radius: 16px;
+    padding: 28px 24px;
+    color: #3d2b1f;
+    margin-bottom: 28px;
+  }
+
+  .ld-highlight-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #3d2b1f;
+    line-height: 30px;
+    margin-bottom: 12px;
+  }
+
+  .ld-highlight-card p {
+    font-size: .9rem;
+    line-height: 1.7;
+    color: #3d2b1f;
+    margin: 0;
+  }
+
+  .ld-services {
+    background: #f9f4ec;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 20px;
+  }
+
+  .ld-services h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2b1b12;
+    margin-bottom: 14px;
+  }
+
+  .ld-services ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ld-services ul li {
+    padding: 6px 0 6px 22px;
+    position: relative;
+    font-size: .92rem;
+    color: #4a4035;
+    border-bottom: 1px dashed rgba(43, 27, 18, .12);
+  }
+
+  .ld-services ul li:last-child {
+    border-bottom: none;
+  }
+
+  .ld-services ul li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: #b8860b;
+    font-size: .7rem;
+    top: 9px;
+  }
+
+  .ld-banner {
+    background: linear-gradient(135deg, #1c1432 0%, #2e1f5e 100%);
+    border-radius: 18px;
+    padding: 36px 32px;
+    text-align: center;
+    margin: 30px 0;
+    color: #fff;
+  }
+
+  .ld-banner h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #f5d98f;
+    margin-bottom: 10px;
+  }
+
+  .ld-banner p {
+    font-size: 1rem;
+    color: #cbbfee;
+    margin: 0;
+  }
+
+  .ld-collapse {
+    position: relative;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .6s ease;
+  }
+
+  .ld-collapse.expanded {
+    max-height: 3000px;
+  }
+
+  .ld-readmore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 22px;
+    padding: 10px 26px;
+    background: #05281d;
+    color: white;
+    font-weight: 700;
+    font-size: .85rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  .ld-readmore-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .ld-readmore-btn .arrow {
+    transition: transform .3s ease;
+    display: inline-block;
+    font-size: .9rem;
+  }
+
+  .ld-readmore-btn.open .arrow {
+    transform: rotate(180deg);
+  }
+
+  .ld-divider {
+    border: none;
+    border-top: 1.5px dashed rgb(0 0 0 / 38%);
+    margin: 28px 0;
+  }
+
+  @media (max-width: 991px) {
+    .ld-article h2.ld-h2 { font-size: 1.25rem; }
+    .ld-banner { padding: 24px 18px; }
+    .ld-banner h2 { font-size: 1.25rem; }
+  }
+
+/* ── Extracted from inline style="" attributes in little-diamond.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.little-diamond-s1 {
+  background-image: url('/assets/images/banners/little-diamonds-child-wellness-banner.webp') !important;
+}
+.little-diamond-s2 {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(0,0,0,0.5) !important;
+  z-index: 1 !important;
+}
+.little-diamond-s3 {
+  position: relative !important;
+  z-index: 2 !important;
+}
+.little-diamond-s4 {
+  text-align: center !important;
+}
+.little-diamond-s5 {
+  height: 100% !important;
+  object-fit: cover !important;
+}
+.little-diamond-s6 {
+  background: #fff0f07d !important;
+  border-color: #c0392b !important;
+}
+.little-diamond-s7 {
+  color: #c0392b !important;
+}
+.little-diamond-s8 {
+  color: #6b4c00 !important;
+}
+.little-diamond-s9 {
+  font-size: .85rem !important;
+  color: #8b0000 !important;
+  font-weight: 600 !important;
+  margin-top: 12px !important;
+  border-top: 1px dashed rgba(43,27,18,.2) !important;
+  padding-top: 12px !important;
+}

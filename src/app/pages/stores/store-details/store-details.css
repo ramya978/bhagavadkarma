@@ -29,7 +29,7 @@
 
     /* ── STORE HERO ── */
     .store-hero {
-      background-image: url('/assets/images/Gallery/STORE/pexels-yankrukov-5480056.webp');
+      background-image: url('/assets/images/banners/wellness-store-herbal-remedies-banner.webp');
       background-size: cover; background-position: center;
     }
 
@@ -708,4 +708,75 @@
   .pd-thumbnails {
     width: 72px;
   }
+}
+
+/* ── Extracted from inline style="" attributes in store-details.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.store-details-s1 {
+  font-size: 18px !important;
+  color: #888 !important;
+}
+.store-details-s2 {
+  font-size: 12.5px !important;
+  color: #888 !important;
+}
+.store-details-s3 {
+  color: #c0392b !important;
+  font-weight: 600 !important;
+}
+.store-details-s4 {
+  color: #4a6741 !important;
+  font-weight: 600 !important;
+}
+.store-details-s5 {
+  margin-top: 6px !important;
+}
+.store-details-s6 {
+  margin-bottom: 6px !important;
+}
+.store-details-s7 {
+  letter-spacing: .25em !important;
+  text-align: center !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+.store-details-s8 {
+  margin-bottom: 8px !important;
+}
+.store-details-s9 {
+  margin-bottom: 10px !important;
+}
+.store-details-s10 {
+  margin-top: 14px !important;
+}
+.store-details-s11 {
+  bottom: 16px !important;
+  background: white !important;
+  color: black !important;
+  align-items: center !important;
+}
+.store-details-s12 {
+  background: #2e7d32 !important;
+  padding: 10px !important;
+  border-radius: 50% !important;
+}
+.store-details-s13 {
+  color: white !important;
+}
+.store-details-s14 {
+  font-size: 11px !important;
+  opacity: .7 !important;
+  margin-bottom: 2px !important;
+}
+.store-details-s15 {
+  font-size: 20px !important;
+  letter-spacing: .25em !important;
+  font-weight: 800 !important;
+}
+.store-details-s16 {
+  bottom: 80px !important;
 }

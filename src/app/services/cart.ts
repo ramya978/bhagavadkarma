@@ -27,6 +27,8 @@ export class CartService {
 
   // ── LOAD / SAVE ────────────────────────────────────────────
   private loadFromStorage(): CartItem[] {
+    // No browser storage during build-time prerendering → start empty.
+    if (typeof localStorage === 'undefined') return [];
     try {
       return JSON.parse(localStorage.getItem(this.CART_KEY) || '[]') as CartItem[];
     } catch (err) {

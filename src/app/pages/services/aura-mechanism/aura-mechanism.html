@@ -3,22 +3,19 @@
 
 
 
-<div class="page-header parallaxie" style="position:relative; overflow:hidden;">
+<div class="page-header parallaxie aura-mechanism-s1">
     
   
-       <video [muted]="true" autoplay loop playsinline
-        style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); 
-               min-width:100%; min-height:100%; width:auto; height:auto; 
-               object-fit:cover; z-index:0;">
-        <source src="assets/images/Gallery/WISDOM/WISDOM BANNER VDO.mp4" type="video/mp4">
+       <video class="aura-mechanism-s2" [muted]="true" autoplay loop playsinline
+       >
+        <source src="assets/videos/aura-mechanism-banner.mp4" type="video/mp4">
     </video>
     <!-- Background Video End -->
 
     <!-- Dark Overlay -->
-    <div style="position:absolute; top:0; left:0; width:100%; height:100%; 
-                background:rgba(0,0,0,0.5); z-index:1;"></div>
+    <div class="aura-mechanism-s3"></div>
 
-    <div class="container" style="position:relative; z-index:2;">
+    <div class="container aura-mechanism-s4">
         <div class="row align-items-center">
             <div class="col-lg-12">
                 <!-- Page Header Box Start -->
@@ -26,8 +23,8 @@
                     <h1 class="text-anime-style-2" data-cursor="-opaque">Aura Mechanism</h1>
                     <nav class="wow fadeInUp" aria-label="Breadcrumb">
                         <ol class="breadcrumb">
-               <li class="breadcrumb-item"><a routerLink="/home">Services</a></li>       
-                                    <!-- <li class="breadcrumb-item"><a href="#">about us</a></li> -->
+               <li class="breadcrumb-item"><a routerLink="/">Services</a></li>       
+                                    <!-- <li class="breadcrumb-item"><a routerLink="/who-we-are">about us</a></li> -->
                             <li class="breadcrumb-item active" aria-current="page">Aura Mechanism</li>
                         </ol>
                     </nav>
@@ -42,273 +39,7 @@
 
 <!-- Page Header End -->
 
-<style>
-  .about-images1:hover .about-image-title h2 {
-    color: var(--accent-color);
-  }
-
-  /* ── Aura Article ── */
-  .aura-article {
-    background: #fff;
-    padding: 70px 0 50px;
-  }
-
-  .aura-section-label {
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: #b8860b;
-    margin-bottom: 10px;
-    display: block;
-  }
-
-  .aura-article h2.aura-h2 {
-    font-size: 1.55rem;
-    font-weight: 700;
-    line-height: 1.35;
-    color: #2b1b12;
-    margin-bottom: 14px;
-  }
-
-  .aura-article h3.aura-h3 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #2b1b12;
-    margin: 22px 0 10px;
-  }
-
-  .aura-article p {
-    font-size: .97rem;
-    line-height: 1.78;
-    color: #4a4035;
-    margin-bottom: 14px;
-  }
-
-  .aura-article ul {
-    padding-left: 20px;
-    margin-bottom: 16px;
-  }
-
-  .aura-article ul li {
-    font-size: .95rem;
-    line-height: 1.7;
-    color: #4a4035;
-    margin-bottom: 6px;
-  }
-
-  /* highlight blockquote */
-  .aura-blockquote {
-    border-left: 4px solid #b8860b;
-    background: #fdf8ee;
-    padding: 14px 20px;
-    border-radius: 0 10px 10px 0;
-    margin: 20px 0;
-    font-style: italic;
-    font-size: .97rem;
-    color: #5c4a28;
-  }
-
-  /* warning box */
-  .aura-warning {
-    background: #fff8e159;
-    border: 1.5px solid #d4a017;
-    border-radius: 10px;
-    padding: 14px 18px;
-    margin: 18px 0;
-    font-size: .92rem;
-    color: #6b4c00;
-  }
-
-  .aura-warning strong {
-    color: #b8860b;
-    display: block;
-    margin-bottom: 6px;
-        line-height: 28px;
-  }
-
-  /* right-column highlight card */
-  .aura-highlight-card {
-      background: #1a3a2a0a;
-    border-radius: 16px;
-    padding: 28px 24px;
-    color: #3d2b1f;
-    margin-bottom: 28px;
-    
-  }
-
-  .aura-highlight-card h3 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #3d2b1f;
-    line-height: 30px;
-    margin-bottom: 12px;
-  }
-
-  .aura-highlight-card p {
-    font-size: .9rem;
-    line-height: 1.7;
-    color: #3d2b1f;
-    margin: 0;
-  }
-
-  .aura-scan-card {
-    background:#1a3a2a0a;
-  }
-
-  /* scan services list */
-  .aura-services {
-    background: #f9f4ec;
-    border-radius: 14px;
-    padding: 22px 24px;
-    margin-top: 20px;
-  }
-
-  .aura-services h3 {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #2b1b12;
-    margin-bottom: 14px;
-  }
-
-  .aura-services ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .aura-services ul li {
-    padding: 6px 0 6px 22px;
-    position: relative;
-    font-size: .92rem;
-    color: #4a4035;
-    border-bottom: 1px dashed rgba(43, 27, 18, .12);
-  }
-
-  .aura-services ul li:last-child {
-    border-bottom: none;
-  }
-
-  .aura-services ul li::before {
-    content: '✦';
-    position: absolute;
-    left: 0;
-    color: #b8860b;
-    font-size: .7rem;
-    top: 9px;
-  }
-
-  /* chakra / inline images */
-  .aura-article img {
-    width: 100%;
-    border-radius: 14px;
-    margin: 20px 0;
-    /* box-shadow: 0 4px 20px rgba(0,0,0,.1); */
-  }
-
-  /* forecasts banner */
-  .aura-forecasts-banner {
-    background: linear-gradient(135deg, #1c1432 0%, #2e1f5e 100%);
-    border-radius: 18px;
-    padding: 36px 32px;
-    text-align: center;
-    margin: 30px 0;
-    color: #fff;
-  }
-
-  .aura-forecasts-banner h2 {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #f5d98f;
-    margin-bottom: 10px;
-  }
-
-  .aura-forecasts-banner p {
-    font-size: 1rem;
-    color: #cbbfee;
-    margin: 0;
-  }
-
-  /* ── PER-PARAGRAPH READ MORE COLLAPSE ── */
-  .aura-collapse {
-    position: relative;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height .6s ease;
-  }
-
-  .aura-collapse.expanded {
-    max-height: 3000px;
-  }
-
-  /* small fade hint only while collapsed-but-has-height (not needed since max-height:0) */
-
-  .aura-readmore-btn {
-     display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin: 14px 0 22px;
-    padding: 10px 26px;
-    background: #05281d;
-    color: white;
-    font-weight: 700;
-    font-size: .85rem;
-    border: none;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform .25s ease, box-shadow .25s ease;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-  }
-
-  .aura-readmore-btn:hover {
-    transform: translateY(-2px);
-    /* box-shadow: 0 8px 24px rgba(184, 134, 11, .35); */
-  }
-
-  .aura-readmore-btn .arrow {
-    transition: transform .3s ease;
-    display: inline-block;
-    font-size: .9rem;
-  }
-
-  .aura-readmore-btn.open .arrow {
-    transform: rotate(180deg);
-  }
-
-  /* cta button */
-  .aura-cta {
-    background: linear-gradient(135deg, #b8860b, #8b6508);
-    color: #fff;
-    padding: 14px 36px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 1rem;
-    text-decoration: none;
-    display: inline-block;
-    margin-top: 10px;
-    transition: transform .25s ease, box-shadow .25s ease;
-    letter-spacing: .04em;
-  }
-
-  .aura-cta:hover {
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(184,134,11,.4);
-  }
-
-  .aura-divider {
-     border: none;
-    border-top: 1.5px dashed rgb(0 0 0 / 38%);
-    margin: 28px 0;
-  }
-
-  @media (max-width: 991px) {
-    .aura-article h2.aura-h2 { font-size: 1.25rem; }
-    .aura-forecasts-banner { padding: 24px 18px; }
-    .aura-forecasts-banner h2 { font-size: 1.25rem; }
-  }
-</style>
+<!-- (component styles that were embedded here now live in aura-mechanism.css) -->
 
 
 <!-- ═══════════════ AURA ARTICLE SECTION ═══════════════ -->
@@ -356,14 +87,14 @@ A person's prosperity, happiness, success, and security are based on their own a
 
             </p>
           </div>
-          <button class="aura-readmore-btn" [class.open]="isExpanded(3)" (click)="toggleReadMore(3)" style="background:linear-gradient(135deg,#2a5a3a,#1a3a2a);">
+          <button class="aura-readmore-btn aura-mechanism-s5" [class.open]="isExpanded(3)" (click)="toggleReadMore(3)">
             <span>{{ isExpanded(3) ? 'Read Less' : 'Read More' }}</span>
             <span class="arrow">▼</span>
           </button>
         </div>
 
         <div>
-          <img decoding="async" src="assets/images/Gallery/SERVICES/A1.png" alt="Aura scanning illustration">
+          <img decoding="async" src="assets/images/gallery/services/aura-mechanism/human-aura-energy-field.webp" alt="Illustration of human silhouettes surrounded by their aura energy field" width="1239" height="864">
         </div>
 
         
@@ -407,7 +138,7 @@ Aura often appears surrounding the human body. This is often called the halo eff
 There are seven auric bodies in the human body, connected with seven chakras (or seven mystic subtle apps). These mystical apps are designed for specific tasks to control the vicissitudes of human life. All these layers perfectly link to your spiritual, mental, and physical status. Each Mystic Subtle App is associated with seven different colours, such as red, orange, yellow, green, blue, indigo, and violet. These apps control the layers of the auric body and emit different energies; based on the auric energies, the effects of one’s aura may change. Through a proper Aura Scanning, one can obtain apt knowledge about one’s aura and its various internal and external conditions.
           </p>
           <div>
-            <img loading="lazy" decoding="async" src="assets/images/Gallery/SERVICES/A2.jpeg" alt="Seven chakras illustration">
+            <img loading="lazy" decoding="async" src="assets/images/gallery/services/aura-mechanism/seven-chakras-energy-chart.webp" alt="Chart of the seven chakras from Muladhara to Sahasrara on a meditating figure" width="1257" height="832">
           </div>
         </div>
         <button class="aura-readmore-btn" [class.open]="isExpanded(7)" (click)="toggleReadMore(7)">
@@ -428,7 +159,7 @@ There are seven auric bodies in the human body, connected with seven chakras (or
       <div class="col-lg-5">
        
 
-        <div class="aura-highlight-card" style="margin-top:0;">
+        <div class="aura-highlight-card aura-mechanism-s6">
           <h3>A Special Message for Those Who Work Closest to Darkness</h3>
           <p>
             THIS MESSAGE IS DIRECTED TO THE POLICE, LAWYERS, AND DOCTORS!
@@ -449,8 +180,8 @@ There are seven auric bodies in the human body, connected with seven chakras (or
           senses cannot detect.</p>
 
           <!-- READMORE 5 -->
-          <div  style="margin-top:8px;">
-            <p style="color:#6b4c00;">
+          <div class="aura-mechanism-s7" >
+            <p class="aura-mechanism-s8">
               Aura Strokes — sudden interruptions of cosmic energy flow — and Chakra Paralysis — the
               disabling of your body's subtle energy centres — are real, hidden forces behind anxiety,
               failure, broken relationships, and unexplained suffering. Today's generation is facing a
@@ -461,13 +192,13 @@ There are seven auric bodies in the human body, connected with seven chakras (or
      
         </div>
 
-        <div class="aura-warning" style="background:#fff0f07d; border-color:#c0392b;">
-          <strong style="color:#c0392b;">⚠ WARNING ABOUT AURA STROKES AND CHAKRA PARALYSIS</strong>
+        <div class="aura-warning aura-mechanism-s9">
+          <strong class="aura-mechanism-s10">⚠ WARNING ABOUT AURA STROKES AND CHAKRA PARALYSIS</strong>
      <p>     Do you carry a quiet, persistent feeling that something is holding you back?</p>
 
           <!-- READMORE 6 -->
           <div >
-            <p style="color:#6b4c00;">
+            <p class="aura-mechanism-s8">
               That no matter how hard you try, an invisible wall stands between you and what you deserve?
               This is not coincidence. This is a warning signal from your own energetic body. When your
               Aura is struck and your chakras are paralysed, prayers go unanswered, peace dissolves, and
@@ -491,13 +222,13 @@ There are seven auric bodies in the human body, connected with seven chakras (or
 
         <div class="aura-services">
           <h3>✦ Aura Scanning</h3>
-          <p style="font-size:.9rem; color:#4a4035; margin-bottom:12px;">
+          <p class="aura-mechanism-s11" style="margin-bottom: 12px;">
             One scan can offer insights that years of searching never could.
           </p>
 
           <!-- READMORE 9 -->
           <div>
-            <p style="font-size:.9rem; color:#4a4035; margin-bottom:12px;">
+            <p class="aura-mechanism-s11" style="margin-bottom: 12px;">
               Discover your mystical energies and the future around you through our exclusive Aura
               Scanning report, covering every layer of your energetic and spiritual wellbeing.
             </p>
@@ -529,14 +260,14 @@ There are seven auric bodies in the human body, connected with seven chakras (or
     <!-- ── FORECASTS BANNER ── -->
   
     <div>
-      <img loading="lazy" decoding="async" src="assets/images/Gallery/SERVICES/A3.png" alt="Auric forecasts illustration">
+      <img loading="lazy" decoding="async" src="assets/images/gallery/services/aura-mechanism/auric-forecast-cosmic-vision.webp" alt="Cosmic eye between open hands representing auric forecasts" width="1377" height="768">
     </div>
 
     <!-- ── ROW 3: Why Forecasts Important ── -->
     <div class="row g-4">
       <div class="col-lg-12">
-        <h2 class="aura-h2" style="text-align:center; margin-bottom:6px;">Why Are Auric Forecasts So Important?</h2>
-        <p style="text-align:center; color:#7c6f63; margin-bottom:30px;">
+        <h2 class="aura-h2 aura-mechanism-s12">Why Are Auric Forecasts So Important?</h2>
+        <p class="aura-mechanism-s13" style="margin-bottom: 30px;">
           Astrology tells you what yogas and planetary positions you carry — but it cannot tell you why
           some people with powerful yogas still struggle, or how ordinary individuals rise to extraordinary
           heights. The answer lies beyond the stars.
@@ -557,7 +288,7 @@ There are seven auric bodies in the human body, connected with seven chakras (or
             meant to become.
           </p>
           <div>
-            <img loading="lazy" decoding="async" src="assets/images/Gallery/SERVICES/A4.png" alt="Dr. Swami Bhadraanand">
+            <img loading="lazy" decoding="async" src="assets/images/gallery/services/aura-mechanism/planetary-influence-cosmos.webp" alt="Planets in deep space illustrating cosmic influence on your aura" width="1430" height="736">
           </div>
 
         <!-- READMORE 10 -->
@@ -593,7 +324,7 @@ There are seven auric bodies in the human body, connected with seven chakras (or
       </div>
 
    <div class="col-lg-5">
-  <div class="aura-highlight-card" style="margin-bottom:18px;">
+  <div class="aura-highlight-card aura-mechanism-s14">
           <h3>Auric Forecasts Can Help You…</h3>
           <p>
             Auric Forecasts can unlock the mystic secrets of one's life — knowing the hidden defects,
@@ -632,259 +363,7 @@ There are seven auric bodies in the human body, connected with seven chakras (or
 </div>
 <!-- ═══════════════ AURA ARTICLE SECTION END ═══════════════ -->
 
-<style>
-  .about-images1:hover .about-image-title h2 {
-    color: var(--accent-color);
-  }
-
-  .vf-article {
-    background: #fff;
-    padding: 70px 0 50px;
-  }
-
-  .vf-article h2.vf-h2 {
-    font-size: 1.55rem;
-    font-weight: 700;
-    line-height: 1.35;
-    color: #2b1b12;
-    margin-bottom: 14px;
-  }
-
-  .vf-article h3.vf-h3 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #2b1b12;
-    margin: 22px 0 10px;
-  }
-
-  .vf-article p {
-    font-size: .97rem;
-    line-height: 1.78;
-    color: #4a4035;
-    margin-bottom: 14px;
-  }
-
-  .vf-article img {
-    width: 100%;
-    border-radius: 14px;
-    margin: 10px 0;
-  }
-
-  .vf-blockquote {
-    border-left: 4px solid #b8860b;
-    background: #fdf8ee;
-    padding: 14px 20px;
-    border-radius: 0 10px 10px 0;
-    margin: 20px 0;
-    font-style: italic;
-    font-size: .97rem;
-    color: #5c4a28;
-  }
-
-  .vf-highlight-card {
-    background: #1a3a2a0a;
-    border-radius: 16px;
-    padding: 28px 24px;
-    color: #3d2b1f;
-    margin-bottom: 28px;
-        /* height: 100%; */
-  }
-
-  .vf-highlight-card h3 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #3d2b1f;
-    line-height: 30px;
-    margin-bottom: 12px;
-  }
-
-  .vf-highlight-card p {
-    font-size: .9rem;
-    line-height: 1.7;
-    color: #3d2b1f;
-    margin: 0;
-  }
-
-  .vf-services {
-    background: #f9f4ec;
-    border-radius: 14px;
-    padding: 22px 24px;
-    margin-top: 20px;
-  }
-
-  .vf-services h3 {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #2b1b12;
-    margin-bottom: 14px;
-  }
-
-  .vf-services ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .vf-services ul li {
-    padding: 6px 0 6px 22px;
-    position: relative;
-    font-size: .92rem;
-    color: #4a4035;
-    border-bottom: 1px dashed rgba(43, 27, 18, .12);
-  }
-
-  .vf-services ul li:last-child {
-    border-bottom: none;
-  }
-
-  .vf-services ul li::before {
-    content: '✦';
-    position: absolute;
-    left: 0;
-    color: #b8860b;
-    font-size: .7rem;
-    top: 9px;
-  }
-
-  .vf-banner {
-    background: linear-gradient(135deg, #1c1432 0%, #2e1f5e 100%);
-    border-radius: 18px;
-    padding: 36px 32px;
-    text-align: center;
-    margin: 30px 0;
-    color: #fff;
-  }
-
-  .vf-banner h2 {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #f5d98f;
-    margin-bottom: 10px;
-  }
-
-  .vf-banner p {
-    font-size: 1rem;
-    color: #cbbfee;
-    margin: 0;
-  }
-
-  .vf-gold-banner {
-    background: linear-gradient(135deg, #8b6508, #b8860b, #8b6508);
-    border-radius: 18px;
-    padding: 36px 32px;
-    text-align: center;
-    margin: 30px 0;
-    color: #fff;
-  }
-
-  .vf-gold-banner h2 {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #fff4d6;
-    margin-bottom: 10px;
-  }
-
-  .vf-gold-banner p {
-    font-size: 1rem;
-    color: #f5edd6;
-    margin: 0;
-  }
-
-  .vf-collapse {
-    position: relative;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height .6s ease;
-  }
-
-  .vf-collapse.expanded {
-    max-height: 3000px;
-  }
-
-  .vf-readmore-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin: 14px 0 22px;
-    padding: 10px 26px;
-    background: #b8860b;
-    color: white;
-    font-weight: 700;
-    font-size: .85rem;
-    border: none;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform .25s ease;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-  }
-
-  .vf-readmore-btn:hover {
-    transform: translateY(-2px);
-  }
-
-  .vf-readmore-btn .arrow {
-    transition: transform .3s ease;
-    display: inline-block;
-    font-size: .9rem;
-  }
-
-  .vf-readmore-btn.open .arrow {
-    transform: rotate(180deg);
-  }
-
-  .vf-divider {
-    border: none;
-    border-top: 1.5px dashed rgb(0 0 0 / 38%);
-    margin: 28px 0;
-  }
-
-  .vf-program-card {
-    background: #fff;
-    border: 1px solid rgba(43, 27, 18, .08);
-    border-radius: 16px;
-    padding: 22px;
-    height: 100%;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .04);
-  }
-
-  .vf-program-card h4 {
-    font-size: 1.02rem;
-    font-weight: 700;
-    color: #2b1b12;
-    margin-bottom: 10px;
-  }
-
-  .vf-program-card p,
-  .vf-program-card li {
-    font-size: .95rem;
-    line-height: 1.72;
-    color: #4a4035;
-  }
-
-  .vf-program-card ul {
-    padding-left: 18px;
-    margin: 10px 0 0;
-  }
-
-  .vf-ticket-list {
-    padding: 0;
-    margin: 12px 0 0;
-    list-style: none;
-  }
-
-  .vf-ticket-list li {
-    padding: 6px 0;
-    color: #4a4035;
-    font-size: .95rem;
-  }
-
-  @media (max-width: 991px) {
-    .vf-article h2.vf-h2 { font-size: 1.25rem; }
-    .vf-banner { padding: 24px 18px; }
-    .vf-banner h2 { font-size: 1.25rem; }
-  }
-</style>
+<!-- (component styles that were embedded here now live in aura-mechanism.css) -->
 
 
 <!-- ═══════════════ DIVYA VASHEEKARAN CONTENT ═══════════════ -->
@@ -905,7 +384,7 @@ There are seven auric bodies in the human body, connected with seven chakras (or
         </div>
       </div>
       <div class="col-lg-5">
-        <img decoding="async" src="assets/images/Gallery/SERVICES/Maha-Vashya-Shakthi-Vasheekarana.jpg" alt="Divya Vasheekaran and Aura Science seminar">
+        <img decoding="async" src="assets/images/gallery/services/maha-vashya/maha-vashya-shakthi-energy-hands.webp" alt="Two hands connected by glowing energy — Divya Vasheekaran and Aura Science seminar" width="1920" height="1076">
       </div>
     </div>
 
@@ -914,15 +393,11 @@ There are seven auric bodies in the human body, connected with seven chakras (or
     <div class="row g-4">
       <div class="col-lg-6">
         <h3 class="vf-h3">What You Will Discover</h3>
-        <ul class="vf-services" style="    padding: 47px 47px;
-    margin-top: 0;
-    line-height: normal;
-    color: black;
-    text-align: justify;">
-          <li style="margin-bottom: 17px;"><strong>The Foundation of Divya Vasheekaran:</strong> Learn how to shift from attraction to alignment and resonate at a frequency that naturally draws positive opportunities and people toward you.</li>
-          <li style="margin-bottom: 17px;"><strong>Aura Mechanism & Expansion:</strong> Understand the layers of your energetic field and learn techniques to cleanse, strengthen, and project a radiant Aura that commands respect and peace.</li>
-          <li style="margin-bottom: 17px;"><strong>The Power of Divya Vasheekaran-Mantra:</strong> Discover the sound frequencies that calm the mind and harmonise your external environment.</li>
-          <li style="margin-bottom: 17px;"><strong>Ethical Magnetism:</strong> Use spiritual influence to resolve conflicts, improve professional relationships, and foster deep personal connections.</li>
+        <ul class="vf-services aura-mechanism-s15">
+          <li class="aura-mechanism-s16"><strong>The Foundation of Divya Vasheekaran:</strong> Learn how to shift from attraction to alignment and resonate at a frequency that naturally draws positive opportunities and people toward you.</li>
+          <li class="aura-mechanism-s16"><strong>Aura Mechanism & Expansion:</strong> Understand the layers of your energetic field and learn techniques to cleanse, strengthen, and project a radiant Aura that commands respect and peace.</li>
+          <li class="aura-mechanism-s16"><strong>The Power of Divya Vasheekaran-Mantra:</strong> Discover the sound frequencies that calm the mind and harmonise your external environment.</li>
+          <li class="aura-mechanism-s16"><strong>Ethical Magnetism:</strong> Use spiritual influence to resolve conflicts, improve professional relationships, and foster deep personal connections.</li>
         </ul>
       </div>
       <div class="col-lg-6">
@@ -953,21 +428,21 @@ There are seven auric bodies in the human body, connected with seven chakras (or
     <div class="row g-4">
       <div class="col-lg-4">
         <div class="vf-program-card">
-          <h4>The Introductory Masterclass</h4>
+          <h3>The Introductory Masterclass</h3>
           <p><strong>Duration:</strong> 2 hours (one-day session)</p>
           <p><strong>Focus:</strong> Basics of Aura cleansing and the ethical philosophy of Divya Vasheekaran.</p>
         </div>
       </div>
       <div class="col-lg-4">
         <div class="vf-program-card">
-          <h4>The Advanced Immersion</h4>
+          <h3>The Advanced Immersion</h3>
           <p><strong>Duration:</strong> 5 days (weekend sessions)</p>
           <p><strong>Focus:</strong> Advanced Divya Vasheekaran techniques, Aura reading and forecasting, and practical application.</p>
         </div>
       </div>
       <div class="col-lg-4">
         <div class="vf-program-card">
-          <h4>The Exclusive Mentorship</h4>
+          <h3>The Exclusive Mentorship</h3>
           <p><strong>Format:</strong> 1-on-1 VIP guidance for those seeking personalised spiritual support.</p>
           <p><strong>Focus:</strong> Personalised energy analysis, guidance for life goals, and direct access to expert mentorship.</p>
         </div>

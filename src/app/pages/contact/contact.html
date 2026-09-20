@@ -1,5 +1,5 @@
 <!-- Page Header Start -->
-<div class="page-header parallaxie" style="background-image: url('assets/images/contact.webp');">
+<div class="page-header parallaxie contact-s1">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-12">
@@ -8,7 +8,7 @@
                     <h1 class="text-anime-style-2" data-cursor="-opaque">Contact us</h1>
                     <!-- <nav class="wow fadeInUp" aria-label="Breadcrumb">
                         <ol class="breadcrumb">
-               <li class="breadcrumb-item"><a routerLink="/home">home</a></li> 
+               <li class="breadcrumb-item"><a routerLink="/">home</a></li> 
                                            <li class="breadcrumb-item active" aria-current="page">contact</li>
                         </ol>
                     </nav> -->
@@ -29,7 +29,7 @@
                 <div class="contact-us-content">
                     <!-- Section Title Start -->
                     <div class="section-title">
-                        <h3 class="wow fadeInUp">contact us</h3>
+                        <span class="section-sub-title wow fadeInUp">contact us</span>
                         <h2 class="text-anime-style-2" data-cursor="-opaque">Get in touch <span>with us</span></h2>
                         <p class="wow fadeInUp" data-wow-delay="0.2s"> We're here to support your journey to better health and well-being. Reach out today to ask questions, schedule a consultation.</p>
                     </div>
@@ -41,14 +41,14 @@
                         <div class="contact-info-item wow fadeInUp">
                             <!-- Icon Box Start -->
                             <div class="icon-box">
-                                <img decoding="async" src="assets/images/icon-phone.webp" alt="Phone icon">
+                                <img decoding="async" src="assets/images/icon-phone.webp" alt="Phone icon" width="26" height="26">
                             </div>
                             <!-- Icon Box End -->
 
                             <!-- Contact Item Content Start -->
                             <div class="contact-item-content">
                                 <h3>contact us</h3>
-                                <p><a href="tel:761853398"> +91 89040 72335</a></p>
+                                <p><a href="tel:+918904072335"> +91 89040 72335</a></p>
                             </div>
                             <!-- Contact Item Content End -->
                         </div>
@@ -58,24 +58,24 @@
                         <div class="contact-info-item wow fadeInUp" data-wow-delay="0.2s">
                             <!-- Icon Box Start -->
                             <div class="icon-box">
-                                <img loading="lazy" decoding="async" src="assets/images/icon-mail.webp" alt="Email icon">
+                                <img loading="lazy" decoding="async" src="assets/images/icon-mail.webp" alt="Email icon" width="26" height="26">
                             </div>
                             <!-- Icon Box End -->
 
                             <!-- Contact Item Content Start -->
                             <div class="contact-item-content">
                                 <h3>email us</h3>
-                                <p><a href="mailto:help@bhagavadkarma.org" style="word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">help@bhagavadkarma.org</a></p>
+                                <p><a class="contact-s2" href="mailto:help@bhagavadkarma.org">help@bhagavadkarma.org</a></p>
                             </div>
                             <!-- Contact Item Content End -->
                         </div>
                         <!-- Contact Info Item End -->
 
                         <!-- Contact Info Item Start -->
-                        <div class="contact-info-item wow fadeInUp" style="width: 100%;" data-wow-delay="0.4s">
+                        <div class="contact-info-item wow fadeInUp contact-s3" data-wow-delay="0.4s">
                             <!-- Icon Box Start -->
                             <div class="icon-box">
-                                <img loading="lazy" decoding="async" src="assets/images/icon-location.webp" alt="Location icon">
+                                <img loading="lazy" decoding="async" src="assets/images/icon-location.webp" alt="Location icon" width="26" height="26">
                             </div>
                             <!-- Icon Box End -->
 
@@ -118,7 +118,7 @@
                                         (ngModelChange)="updateField('firstName', $event)"
                                         #fname="ngModel"
                                     />
-                                    <div class="help-block with-errors" *ngIf="fname.invalid && fname.touched" style="  color:red !important">
+                                    <div class="help-block with-errors contact-s4" *ngIf="fname.invalid && fname.touched">
                                         First name is required.
                                     </div>
                                 </div>
@@ -212,12 +212,12 @@
             <div class="col-lg-12">
                 <!-- Google Map IFrame Start -->
                 <div class="google-map-iframe">
-                    <iframe
+                    <iframe class="contact-s5"
                         title="Bhagavad Karma location on Google Maps — New Airport Road, Bangalore"
                         src="https://www.google.com/maps?q=No+6+CKMR+Gardens,+New+Airport+Road,+Bangalore+560077,+Karnataka&output=embed"
                         width="100%"
                         height="450"
-                        style="border:0;"
+                       
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade">
@@ -232,20 +232,12 @@
 
 <!-- Toast -->
 @if (toast()) {
-  <div
+  <div class="contact-s6"
     id="contactToast"
     [class.toast-error]="toast() === 'error'"
-    style="
-      position: fixed; bottom: 32px; right: 32px;
-      background: white; color: black;
-      padding: 0; border-radius: 14px;
-      min-width: 300px; max-width: 360px;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
-      z-index: 99999; overflow: hidden;
-    "
+   
   >
-    <div style="display:flex; align-items:center; gap:14px; padding:14px 18px;">
+    <div class="contact-s7">
       <div
         [style.background]="toast() === 'success' ? 'rgb(61 73 58)' : '#8a2e2e'"
         style="
@@ -255,33 +247,33 @@
         "
       >
         <i
-          class="fa-solid"
+          class="fa-solid contact-s8"
           [class.fa-circle-check]="toast() === 'success'"
           [class.fa-circle-exclamation]="toast() === 'error'"
-          style="font-size:18px; color:white;"
+         
         ></i>
       </div>
-      <div style="flex:1;">
-        <div style="font-size:11px; color:black; letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px; font-weight:500;">
+      <div class="contact-s9">
+        <div class="contact-s10">
           {{ toast() === 'success' ? 'Message Sent' : 'Submission Failed' }}
         </div>
-        <div style="font-size:15px; font-weight:700; color:#3d493a; line-height:1.2;">
+        <div class="contact-s11">
           {{ toast() === 'success' ? 'Successfully submitted!' : 'Something went wrong.' }}
         </div>
-        <div style="font-size:11px; color:black; margin-top:2px;">
+        <div class="contact-s12">
           {{ toast() === 'success' ? "We'll get back to you shortly." : 'Please try again in a moment.' }}
         </div>
       </div>
-      <button
+      <button class="contact-s13"
         (click)="dismissToast()"
-        style="background:none; border:none; cursor:pointer; color:#999; font-size:14px; padding:4px;"
+       
         aria-label="Dismiss"
       >
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
     <!-- Timer bar -->
-    <div style="height:3px; background:rgba(255,255,255,0.10);">
+    <div class="contact-s14">
       <div
         [style.width]="toastBarWidth()"
         [style.background]="toast() === 'success' ? '#4a6741' : '#a33d3d'"
