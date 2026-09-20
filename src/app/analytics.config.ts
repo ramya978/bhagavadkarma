@@ -23,7 +23,7 @@
  * ────────────────────────────────────────────────────────────────────────────
  */
 export const ANALYTICS_CONFIG = {
-  ga4MeasurementId: '', // e.g. 'G-XXXXXXXXXX'
+  ga4MeasurementId: 'G-NQW27PKDBK', // e.g. 'G-XXXXXXXXXX'
   gtmContainerId: '', // e.g. 'GTM-XXXXXXX'
   consentMode: 'advanced' as 'advanced' | 'basic',
   /** Scroll-depth milestones (percent of page height) sent as `scroll_depth`. */
