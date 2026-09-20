@@ -73,6 +73,13 @@ ErrorDocument 404 /404.html
   RewriteRule ^index\.html$ https://%{HTTP_HOST}/ [R=301,L]
   RewriteRule ^(contact|appointment|news|donation|member)\.html$ https://%{HTTP_HOST}/$1 [R=301,L]
 
+  # ── 2b. /404 is a build artefact, not a page ───────────────────────────────
+  # The 404 page is prerendered into /404/index.html so postbuild-seo.mjs can
+  # copy it to /404.html. The folder ships with the build, so without this rule
+  # /404 would answer 200 OK with "Page Not Found" — a soft 404 that Search
+  # Console reports and that wastes crawl budget. Must stay ABOVE rule 4.
+  RewriteRule ^404/?$ - [R=404,L]
+
   # ── 3. Trailing slash → no trailing slash (never for real files) ─────────────
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^(.+)/$ https://%{HTTP_HOST}/$1 [R=301,L]
