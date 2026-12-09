@@ -7,6 +7,7 @@ import {
   effect,
 } from '@angular/core';
 import { AuthService } from '../../services/auth';
+import { AnalyticsService } from '../../services/analytics';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { RAZORPAY_KEY } from '../../payment.config';
@@ -21,12 +22,13 @@ import { RAZORPAY_KEY } from '../../payment.config';
 export class DonationComponent implements OnDestroy {
 
   private auth = inject(AuthService);
+  private analytics = inject(AnalyticsService);
 showAllInitiatives = signal(false);
   // ── Amount pills ───────────────────────────────────────────
   readonly amountPills = [
     { value: 500,  label: '500',   sub: 'A small seed'    },
     { value: 1000, label: '1,000', sub: 'Feed a family'   },
-    { value: 2100, label: '2,100', sub: 'Sacred giving'   },
+    { value: 2000, label: '2,000', sub: 'Sacred giving'   },
     { value: 5000, label: '5,000', sub: 'Transform a life'},
   ];
 
@@ -193,6 +195,8 @@ showAllInitiatives = signal(false);
       retry: { enabled: false },
       handler: (response: any) => {
         this.donating.set(false);
+        // GA4 conversion (no-op until analytics is configured)
+        this.analytics.trackDonation(this.selectedAmount(), response.razorpay_payment_id, this.purpose());
         this.paymentId.set(response.razorpay_payment_id);
         this.successVisible.set(true);
       },
