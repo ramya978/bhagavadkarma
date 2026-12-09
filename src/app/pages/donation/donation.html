@@ -99,16 +99,19 @@
                         }
                       </div>
 
-                      <div class="mb-3">
-                        <label class="form-label fw-semibold">Donation Purpose</label>
-                        <select class="form-select" [value]="purpose()" (change)="purpose.set($any($event.target).value)">
-                          <option value="General">General — Let us decide</option>
-                          <option value="Farmer Support">Farmer Support</option>
-                          <option value="Rural Healthcare">Rural Healthcare</option>
-                          <option value="Spiritual Programs">Spiritual Programs</option>
-                          <option value="Environment">Environmental Restoration</option>
-                        </select>
-                      </div>
+                    <div class="mb-3">
+  <label class="form-label fw-semibold">Donation Purpose</label>
+  <select class="form-select" [value]="purpose()" (change)="purpose.set($any($event.target).value)">
+    <option value="General">General — Let us decide</option>
+    <option value="Agriculture Development">Agriculture Development</option>
+    <option value="De-Addiction Programs">De-Addiction Programs</option>
+    <option value="Environment Protection">Environment Protection</option>
+    <option value="Farmer Support">Farmer Support</option>
+    <option value="Livelihood for All">Livelihood for All</option>
+    <option value="Rural Self-Sufficiency">Rural Self-Sufficiency</option>
+    <option value="Community Well-Being Initiatives">Community Well-Being Initiatives</option>
+  </select>
+</div>
 
                       <div class="btn-row">
                         <button class="btn-default"  (click)="processDonation()">Donate</button>
@@ -308,36 +311,81 @@
                 farmer welfare, and environmental stewardship — rooted in the timeless wisdom of Bhagavad Karma.
               </p>
             </div>
-            <div class="appointment-content-body">
-              <div class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.2s">
-                <div class="icon-box"><i class="fa-solid fa-seedling fa-2x" style="color:var(--accent-color);"></i></div>
-                <div class="appointment-item-content">
-                  <h3>Environmental Restoration</h3>
-                  <p>Planting trees, protecting water bodies, and healing the land we live on.</p>
-                </div>
-              </div>
-              <div class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.3s">
-                <div class="icon-box"><i class="fa-solid fa-heart-pulse fa-2x" style="color:var(--accent-color);"></i></div>
-                <div class="appointment-item-content">
-                  <h3>Rural Healthcare</h3>
-                  <p>Free medical camps and holistic wellness programs for underserved communities.</p>
-                </div>
-              </div>
-              <div class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.4s">
-                <div class="icon-box"><i class="fa-solid fa-wheat-awn fa-2x" style="color:var(--accent-color);"></i></div>
-                <div class="appointment-item-content">
-                  <h3>Farmer Support</h3>
-                  <p>Empowering farmers with sustainable agriculture training and direct aid.</p>
-                </div>
-              </div>
-              <div class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.5s">
-                <div class="icon-box"><i class="fa-solid fa-hands-praying fa-2x" style="color:var(--accent-color);"></i></div>
-                <div class="appointment-item-content">
-                  <h3>Spiritual Education</h3>
-                  <p>Free gurukula classes, workshops, and access to ancient wisdom for all.</p>
-                </div>
-              </div>
-            </div>
+        <div class="appointment-content-body">
+
+  <!-- FIRST 4 - ALWAYS VISIBLE -->
+  <a routerLink="/agriculture-development" class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.1s" style="cursor:pointer; text-decoration:none; color:inherit;">
+    <div class="icon-box"><i class="fa-solid fa-wheat-awn fa-2x" style="color:var(--accent-color);"></i></div>
+    <div class="appointment-item-content">
+      <h3>Agriculture Development</h3>
+      <p>Sustainable farming techniques and modern tools to boost rural agricultural growth.</p>
+    </div>
+  </a>
+
+  <a routerLink="/de-addiction-programs" class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.2s" style="cursor:pointer; text-decoration:none; color:inherit;">
+    <div class="icon-box"><i class="fa-solid fa-hand-holding-heart fa-2x" style="color:var(--accent-color);"></i></div>
+    <div class="appointment-item-content">
+      <h3>De-Addiction Programs</h3>
+      <p>Counseling, rehabilitation, and community support to help individuals overcome addiction.</p>
+    </div>
+  </a>
+
+  <a routerLink="/environment-protection" class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.3s" style="cursor:pointer; text-decoration:none; color:inherit;">
+    <div class="icon-box"><i class="fa-solid fa-seedling fa-2x" style="color:var(--accent-color);"></i></div>
+    <div class="appointment-item-content">
+      <h3>Environment Protection</h3>
+      <p>Planting trees, protecting water bodies, and healing the land we live on.</p>
+    </div>
+  </a>
+
+  <a routerLink="/farmer-support" class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.4s" style="cursor:pointer; text-decoration:none; color:inherit;">
+    <div class="icon-box"><i class="fa-solid fa-tractor fa-2x" style="color:var(--accent-color);"></i></div>
+    <div class="appointment-item-content">
+      <h3>Farmer Support</h3>
+      <p>Empowering farmers with sustainable agriculture training and direct aid.</p>
+    </div>
+  </a>
+
+  <!-- REMAINING 3 - SHOWN ON "READ MORE" -->
+  @if (showAllInitiatives()) {
+    <a routerLink="/livelihood-for-all" class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.1s" style="cursor:pointer; text-decoration:none; color:inherit;">
+      <div class="icon-box"><i class="fa-solid fa-people-carry-box fa-2x" style="color:var(--accent-color);"></i></div>
+      <div class="appointment-item-content">
+        <h3>Livelihood for All</h3>
+        <p>Skill-building and income-generation programs that create lasting livelihood opportunities.</p>
+      </div>
+    </a>
+
+    <a routerLink="/rural-self-sufficiency" class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.2s" style="cursor:pointer; text-decoration:none; color:inherit;">
+      <div class="icon-box"><i class="fa-solid fa-house-chimney fa-2x" style="color:var(--accent-color);"></i></div>
+      <div class="appointment-item-content">
+        <h3>Rural Self-Sufficiency</h3>
+        <p>Building self-reliant villages through local resources, skills, and infrastructure support.</p>
+      </div>
+    </a>
+
+    <a routerLink="/community-well-being" class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.3s" style="cursor:pointer; text-decoration:none; color:inherit;">
+      <div class="icon-box"><i class="fa-solid fa-hands-holding-circle fa-2x" style="color:var(--accent-color);"></i></div>
+      <div class="appointment-item-content">
+        <h3>Community Well-Being Initiatives</h3>
+        <p>Holistic programs nurturing the social, emotional, and physical well-being of communities.</p>
+      </div>
+    </a>
+  }
+
+  <!-- READ MORE / SHOW LESS TOGGLE -->
+  <div class="text-center mt-2">
+    <button type="button" class="btn-primary" style="border: none;background: transparent;color: #05281D
+;" (click)="showAllInitiatives.set(!showAllInitiatives())">
+      @if (showAllInitiatives()) {
+        Show Less <i class="fa-solid fa-chevron-up ms-1"></i>
+      } @else {
+        Read More <i class="fa-solid fa-chevron-down ms-1"></i>
+      }
+    </button>
+  </div>
+
+</div>
           </div>
 
         </div>

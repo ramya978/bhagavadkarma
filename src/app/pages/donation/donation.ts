@@ -21,7 +21,7 @@ import { RAZORPAY_KEY } from '../../payment.config';
 export class DonationComponent implements OnDestroy {
 
   private auth = inject(AuthService);
-
+showAllInitiatives = signal(false);
   // ── Amount pills ───────────────────────────────────────────
   readonly amountPills = [
     { value: 500,  label: '500',   sub: 'A small seed'    },
@@ -232,4 +232,12 @@ export class DonationComponent implements OnDestroy {
       this.showToast('Payment ID copied!');
     });
   }
+
+  purposeDropdownOpen = signal(false);
+
+selectPurpose(name: string) {
+  this.purpose.set(name);
+  this.purposeDropdownOpen.set(false);
+  // routerLink already navigates to the individual page on click
+}
 }
