@@ -1,0 +1,160 @@
+# =============================================================================
+#  .htaccess — https://bhagavadkarma.org  (Hostinger · LiteSpeed/Apache)
+#  Deployed automatically: angular.json copies public/.htaccess to the build
+#  root (dist/Thoogu_Sami/browser/.htaccess). Upload it together with the site.
+#
+#  1. One canonical host: https + non-www, reached in a SINGLE 301 hop
+#  2. Real 301 redirects for old / duplicate URLs (passes link equity)
+#  3. No trailing-slash duplicates
+#  4. Serve prerendered HTML (/our-guru → /our-guru/index.html)
+#  5. Store routes → client-rendered shell
+#  6. Unknown URLs → real HTTP 404 with the branded 404 page (no soft 404s)
+#  7. Caching, compression, MIME types and safe security headers
+#  8. Staging (stg.bhagavadkarma.org) is kept out of Google and AI search
+#
+#  ONE file serves both sites. The same build is deployed to the live site and
+#  to the staging folder, so every rule below works out the host at run time
+#  instead of hard-coding it. On the staging host the file additionally serves
+#  robots-staging.txt (Disallow: /) and sends "X-Robots-Tag: noindex" on every
+#  response, so nothing from staging can be crawled or indexed.
+# =============================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+# Prerendered pages live in folders (our-guru/index.html). Without this Apache
+# would 301 /our-guru → /our-guru/ and create a second URL for every page.
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # ── 1. Canonical host ──────────────────────────────────────────────────────
+  # www → non-www, keeping the host (bhagavadkarma.org AND stg.bhagavadkarma.org)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+  # http → https on the SAME host (X-Forwarded-Proto avoids a loop behind the CDN)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+  # ── 1b. Staging: robots.txt must forbid everything ─────────────────────────
+  # robots.txt is per host, so the live file cannot cover stg.bhagavadkarma.org.
+  # This swaps in robots-staging.txt (Disallow: /) without renaming any file.
+  # Must stay ABOVE rule 4, which would otherwise serve the real robots.txt.
+  RewriteCond %{HTTP_HOST} ^(www\.)?stg\. [NC]
+  RewriteRule ^robots\.txt$ robots-staging.txt [L]
+
+  # ── 1c. The staging copy must not be reachable on the live domain ──────────
+  # The staging files live in public_html/stg, so they also answer on
+  # https://bhagavadkarma.org/stg/ — duplicate content on the indexed domain.
+  # Tested on %{REQUEST_URI} (the full URL path), not the rule pattern: the stg
+  # folder has its own copy of this file, and Apache then ignores the parent
+  # folder's rewrite rules — so the rule must also work from INSIDE stg/, where
+  # the pattern would only see the path below stg/.
+  RewriteCond %{REQUEST_URI} ^/stg(/|$) [NC]
+  RewriteCond %{HTTP_HOST} !^(www\.)?stg\. [NC]
+  RewriteRule ^ - [R=404,L]
+
+  # ── 2. Old and duplicate URLs → canonical URL (keep in sync with app.routes.ts)
+  RewriteRule ^home/?$ https://%{HTTP_HOST}/ [R=301,L]
+  RewriteRule ^monk/?$ https://%{HTTP_HOST}/feed-a-monk [R=301,L]
+  RewriteRule ^vision/?$ https://%{HTTP_HOST}/the-vision-in-action-of-bhagavad-karma [R=301,L]
+  RewriteRule ^support/?$ https://%{HTTP_HOST}/support-for-dharma-samrakshana [R=301,L]
+  RewriteRule ^pacha-anga/?$ https://%{HTTP_HOST}/pancha-anga-karma-vruksham [R=301,L]
+  RewriteRule ^environment/?$ https://%{HTTP_HOST}/environment-protection [R=301,L]
+  RewriteRule ^livelihood/?$ https://%{HTTP_HOST}/livelihood-for-all [R=301,L]
+  RewriteRule ^rural-healthcare/?$ https://%{HTTP_HOST}/rural-self-sufficiency [R=301,L]
+  # Legacy static-theme file names that may still be indexed
+  # THE_REQUEST = the browser's original request line, so this fires only when
+  # someone actually asks for /index.html — never for the internal rewrite of
+  # "/" to index.html in rule 4 (that would be an endless redirect loop).
+  RewriteCond %{THE_REQUEST} \s/index\.html[?\s] [NC]
+  RewriteRule ^index\.html$ https://%{HTTP_HOST}/ [R=301,L]
+  RewriteRule ^(contact|appointment|news|donation|member)\.html$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # ── 2b. /404 is a build artefact, not a page ───────────────────────────────
+  # The 404 page is prerendered into /404/index.html so postbuild-seo.mjs can
+  # copy it to /404.html. The folder ships with the build, so without this rule
+  # /404 would answer 200 OK with "Page Not Found" — a soft 404 that Search
+  # Console reports and that wastes crawl budget. Must stay ABOVE rule 4.
+  RewriteRule ^404/?$ - [R=404,L]
+
+  # ── 3. Trailing slash → no trailing slash (never for real files) ─────────────
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.+)/$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # ── 4. Real files are served as-is ─────────────────────────────────────────
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Home page: "/" is the site folder itself, which rule 6 would otherwise
+  # answer with a 404 (Apache runs these rules before DirectoryIndex).
+  RewriteRule ^$ index.html [L]
+
+  # Prerendered page folder → its index.html (internal rewrite, URL unchanged)
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
+
+  # ── 5. Client-rendered routes (store: noindex, depends on browser storage) ──
+  RewriteRule ^(store/[a-z0-9-]+|store-details|allproducts)$ index.csr.html [L]
+
+  # ── 6. Anything else does not exist → 404 status + /404.html ────────────────
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+
+# ── 7a. MIME types ───────────────────────────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType font/woff2 .woff2
+  AddType video/mp4 .mp4
+  AddType application/manifest+json .webmanifest
+  AddCharset utf-8 .html .css .js .txt .xml .json .webmanifest .svg
+</IfModule>
+
+# ── 7b. Compression (LiteSpeed also serves Brotli automatically) ─────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# ── 7c. Caching + staging exclusion ──────────────────────────────────────────
+# Mark every request to the staging host, so the header block below can tag it.
+<IfModule mod_setenvif.c>
+  SetEnvIf Host ^(www\.)?stg\. IS_STAGING=1
+</IfModule>
+
+<IfModule mod_headers.c>
+  # ── 8. Staging is never indexed ──────────────────────────────────────────
+  # robots.txt only asks crawlers not to FETCH a page; a URL can still be
+  # indexed from a link elsewhere. X-Robots-Tag is the instruction not to
+  # INDEX, and it is obeyed by Google and Bing for every file type. It is set
+  # on the staging host only, so the live site is unaffected.
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex" env=IS_STAGING
+
+  # HTML, sitemap, robots, llms: always revalidate so deploys are seen at once
+  <FilesMatch "\.(html|xml|txt|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # The client-rendered app shell and the 404 page must never be indexed as pages
+  <FilesMatch "^(index\.csr|404)\.html$">
+    Header set X-Robots-Tag "noindex, follow"
+  </FilesMatch>
+  # Angular bundles carry a content hash in the file name → cache for a year
+  <FilesMatch "-[A-Z0-9]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Media and fonts (not hashed) → 30 days, revalidate in the background
+  <FilesMatch "\.(webp|avif|png|jpe?g|gif|svg|ico|woff2?|ttf|mp4)$">
+    Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
+  </FilesMatch>
+
+  # ── 7d. Security headers that cannot affect the site's UI ──────────────────
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # HSTS without includeSubDomains, so any http-only subdomain keeps working.
+  # (No Permissions-Policy / CSP here: they could interfere with Razorpay
+  # Checkout, Google Maps or future analytics tags — add after testing.)
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

@@ -1,0 +1,49 @@
+
+
+/* ── Extracted from inline style="" attributes in emotional-wellness.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.emotional-wellness-s1 {
+  background-image: url('/assets/images/banners/emotional-wellness-banner.webp') !important;
+}
+.emotional-wellness-s2 {
+  position: relative !important;
+  border: 1px solid var(--divider-color) !important;
+  background: var(--white-color) !important;
+  border-radius: 30px !important;
+  height: 300px !important;
+  margin-bottom: 30px !important;
+  padding: 30px 25px !important;
+  overflow: hidden !important;
+  padding-top: 20px !important;
+}
+.emotional-wellness-s3 {
+  height: 100% !important;
+  width: 100% !important;
+  border-radius: 13px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+.emotional-wellness-s4 {
+  position: relative !important;
+  border: 1px solid var(--divider-color) !important;
+  background: var(--white-color) !important;
+  border-radius: 30px !important;
+  height: 350px !important;
+  margin-bottom: 30px !important;
+  padding: 30px 25px !important;
+  overflow: hidden !important;
+  padding-top: 20px !important;
+}
+.emotional-wellness-s5 {
+  height: 100% !important;
+  width: 100% !important;
+  border-radius: 13px !important;
+  object-fit: cover !important;
+  object-position: top !important;
+  display: block !important;
+}

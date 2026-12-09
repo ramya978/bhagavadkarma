@@ -1,4 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import {
   provideRouter,
   withInMemoryScrolling,
@@ -19,5 +20,10 @@ export const appConfig: ApplicationConfig = {
       // the initial bundle stays small while navigation remains instant.
       withPreloading(PreloadAllModules)
     ),
+    // Pages are prerendered to static HTML at build time (app.routes.server.ts).
+    // Hydration lets Angular adopt that HTML instead of throwing it away and
+    // re-rendering — no flash, no duplicate work. Event replay captures clicks
+    // made before hydration finishes and replays them afterwards.
+    provideClientHydration(withEventReplay()),
   ],
 };

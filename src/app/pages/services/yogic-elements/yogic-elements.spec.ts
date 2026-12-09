@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { YogicElements } from './yogic-elements';
+import { YogicElementsComponent } from './yogic-elements';
 
-describe('YogicElements', () => {
-  let component: YogicElements;
-  let fixture: ComponentFixture<YogicElements>;
+describe('YogicElementsComponent', () => {
+  let component: YogicElementsComponent;
+  let fixture: ComponentFixture<YogicElementsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [YogicElements],
+      imports: [YogicElementsComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(YogicElements);
+    fixture = TestBed.createComponent(YogicElementsComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

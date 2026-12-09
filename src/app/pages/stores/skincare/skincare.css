@@ -1,6 +1,6 @@
 
     .store-hero {
-      background-image: url('/assets/images/Gallery/STORE/pexels-yankrukov-5480056.webp');
+      background-image: url('/assets/images/banners/wellness-store-herbal-remedies-banner.webp');
       background-size: cover;
       background-position: center;
     }
@@ -233,4 +233,29 @@
 @media (max-width: 576px){
   .product-qty-control .qty-btn{width:30px;height:30px;font-size:16px}
   .product-qty-control .qty-value{min-width:22px}
+}
+
+/* ── Extracted from inline style="" attributes in skincare.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.skincare-s1 {
+  font-size: 18px !important;
+  color: #888 !important;
+}
+.skincare-s2 {
+  cursor: pointer !important;
+}
+/* This <a> has no href. Bootstrap styles such links with
+   a:not([href]):not([class]) { color: inherit; text-decoration: none },
+   which stopped matching once the element gained a class — re-applied here. */
+.skincare-s2:not([href]),
+.skincare-s2:not([href]):hover {
+  color: inherit;
+  text-decoration: none;
+}
+.skincare-s3 {
+  padding: 12px !important;
 }

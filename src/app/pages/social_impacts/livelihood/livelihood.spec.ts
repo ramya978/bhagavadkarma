@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Livelihood } from './livelihood';
+import { LivelihoodComponent } from './livelihood';
 
-describe('Livelihood', () => {
-  let component: Livelihood;
-  let fixture: ComponentFixture<Livelihood>;
+describe('LivelihoodComponent', () => {
+  let component: LivelihoodComponent;
+  let fixture: ComponentFixture<LivelihoodComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Livelihood],
+      imports: [LivelihoodComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Livelihood);
+    fixture = TestBed.createComponent(LivelihoodComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

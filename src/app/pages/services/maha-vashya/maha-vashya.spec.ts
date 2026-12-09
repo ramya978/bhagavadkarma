@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MahaVashya } from './maha-vashya';
+import { MahaVashyaComponent } from './maha-vashya';
 
-describe('MahaVashya', () => {
-  let component: MahaVashya;
-  let fixture: ComponentFixture<MahaVashya>;
+describe('MahaVashyaComponent', () => {
+  let component: MahaVashyaComponent;
+  let fixture: ComponentFixture<MahaVashyaComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MahaVashya],
+      imports: [MahaVashyaComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MahaVashya);
+    fixture = TestBed.createComponent(MahaVashyaComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

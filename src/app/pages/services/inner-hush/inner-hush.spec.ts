@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InnerHush } from './inner-hush';
+import { InnerHushComponent } from './inner-hush';
 
-describe('InnerHush', () => {
-  let component: InnerHush;
-  let fixture: ComponentFixture<InnerHush>;
+describe('InnerHushComponent', () => {
+  let component: InnerHushComponent;
+  let fixture: ComponentFixture<InnerHushComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InnerHush],
+      imports: [InnerHushComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(InnerHush);
+    fixture = TestBed.createComponent(InnerHushComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

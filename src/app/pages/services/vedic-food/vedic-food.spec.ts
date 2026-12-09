@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VedicFood } from './vedic-food';
+import { VedicFoodComponent } from './vedic-food';
 
-describe('VedicFood', () => {
-  let component: VedicFood;
-  let fixture: ComponentFixture<VedicFood>;
+describe('VedicFoodComponent', () => {
+  let component: VedicFoodComponent;
+  let fixture: ComponentFixture<VedicFoodComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [VedicFood],
+      imports: [VedicFoodComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(VedicFood);
+    fixture = TestBed.createComponent(VedicFoodComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

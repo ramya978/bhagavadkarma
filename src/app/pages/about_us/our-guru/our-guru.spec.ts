@@ -1,17 +1,23 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OurGuru } from './our-guru';
+import { OurGuruComponent } from './our-guru';
 
-describe('OurGuru', () => {
-  let component: OurGuru;
-  let fixture: ComponentFixture<OurGuru>;
+// jsdom has no IntersectionObserver (used by the achievements counter)
+class IO { observe() {} disconnect() {} }
+(globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver ??= IO;
+
+describe('OurGuruComponent', () => {
+  let component: OurGuruComponent;
+  let fixture: ComponentFixture<OurGuruComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OurGuru],
+      imports: [OurGuruComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OurGuru);
+    fixture = TestBed.createComponent(OurGuruComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

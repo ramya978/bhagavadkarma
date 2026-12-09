@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { AnalyticsService } from '../../services/analytics';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
@@ -46,6 +47,8 @@ export class AppontmentComponent {
 
   private toastTimeoutId?: ReturnType<typeof setTimeout>;
   private toastBarTimeoutId?: ReturnType<typeof setTimeout>;
+
+  private readonly analytics = inject(AnalyticsService);
 
   constructor(private http: HttpClient) {}
 
@@ -148,6 +151,7 @@ export class AppontmentComponent {
         next: (response) => {
           this.isSubmitting.set(false);
           if (response.success) {
+            this.analytics.trackLead('appointment'); // GA4 conversion (no-op until analytics is configured)
             this.showToast('success');
             this.resetForm(form);
           } else {

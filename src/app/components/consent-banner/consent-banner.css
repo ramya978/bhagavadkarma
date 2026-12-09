@@ -1,0 +1,72 @@
+/* Consent bar — built only from theme tokens (custom.css :root) so it matches
+   the existing design. Flexbox layout, wraps to a column on small screens. */
+.bk-consent {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 9990;
+  background: var(--accent-color);
+  color: var(--white-color);
+  border-top: 1px solid var(--dark-divider-color);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+  padding-block: 18px;
+  animation: bk-consent-in 0.3s ease both;
+}
+
+.bk-consent-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.bk-consent-title {
+  font-family: var(--accent-font);
+  font-size: 20px;
+  color: var(--white-color);
+  margin: 0 0 6px;
+}
+
+.bk-consent-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6em;
+  text-align: left;
+  color: var(--white-color);
+}
+
+.bk-consent-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.bk-consent-decline {
+  background: transparent;
+  border: 1px solid var(--dark-divider-color);
+}
+
+@keyframes bk-consent-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+  .bk-consent-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bk-consent-actions {
+    justify-content: stretch;
+  }
+
+  .bk-consent-actions .btn-default {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-consent {
+    animation: none;
+  }
+}

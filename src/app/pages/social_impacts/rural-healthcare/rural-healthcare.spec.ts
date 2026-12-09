@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RuralHealthcare } from './rural-healthcare';
+import { RuralHealthcareComponent } from './rural-healthcare';
 
-describe('RuralHealthcare', () => {
-  let component: RuralHealthcare;
-  let fixture: ComponentFixture<RuralHealthcare>;
+describe('RuralHealthcareComponent', () => {
+  let component: RuralHealthcareComponent;
+  let fixture: ComponentFixture<RuralHealthcareComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RuralHealthcare],
+      imports: [RuralHealthcareComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(RuralHealthcare);
+    fixture = TestBed.createComponent(RuralHealthcareComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

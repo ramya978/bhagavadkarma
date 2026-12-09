@@ -1,6 +1,6 @@
 /* ── HERO ────────────────────────────────────────────── */
 .store-hero {
-  background-image: url('/assets/images/Gallery/STORE/pexels-yankrukov-5480056.webp');
+  background-image: url('/assets/images/banners/wellness-store-herbal-remedies-banner.webp');
   background-size: cover;
   background-position: center;
 }
@@ -396,4 +396,40 @@ input[type='range']::-webkit-slider-thumb:hover {
 @media (max-width: 576px){
   .product-qty-control .qty-btn{width:30px;height:30px;font-size:16px}
   .product-qty-control .qty-value{min-width:22px}
+}
+
+/* ── Extracted from inline style="" attributes in all-products.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.all-products-s1 {
+  font-size: 18px !important;
+  color: #888 !important;
+}
+.all-products-s2 {
+  cursor: pointer !important;
+}
+/* This <a> has no href. Bootstrap styles such links with
+   a:not([href]):not([class]) { color: inherit; text-decoration: none },
+   which stopped matching once the element gained a class — re-applied here. */
+.all-products-s2:not([href]),
+.all-products-s2:not([href]):hover {
+  color: inherit;
+  text-decoration: none;
+}
+.all-products-s3 {
+  padding: 12px !important;
+}
+
+/* ── Heading-level parity: rules cloned for re-levelled headings (HTML5 outline fix) ── */
+/* parity for <h3> (was <h4>) — cloned from app/pages/stores/all-products/all-products.css: .filter-box h4 */
+.filter-box h3 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1e293b;
+  margin-bottom: 16px;
 }

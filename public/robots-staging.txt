@@ -1,0 +1,34 @@
+# =============================================================================
+#  robots-staging.txt — served as /robots.txt on https://stg.bhagavadkarma.org
+#
+#  WHY: staging is a copy of the live site. If search engines or AI crawlers
+#  read it, the same content exists on two domains (split ranking signals), and
+#  a test URL can end up in front of real visitors.
+#
+#  HOW: public/.htaccess serves THIS file as robots.txt when the host starts
+#  with "stg.", and sends "X-Robots-Tag: noindex, nofollow" on every staging
+#  response. robots.txt stops crawling; the header stops indexing.
+#
+#  Do NOT copy this file over public/robots.txt — that would hide the live site.
+# =============================================================================
+
+User-agent: *
+Disallow: /
+
+# -----------------------------------------------------------------------------
+#  IF STAGING PAGES ARE ALREADY IN GOOGLE
+#  Check first:  search Google for   site:stg.bhagavadkarma.org
+#
+#  If results appear, the rule above actually keeps them there: a blocked page
+#  can never be fetched, so Google never sees the "noindex" header that would
+#  remove it. To clear them, comment out the two lines above and use the four
+#  lines below instead. Crawling is then allowed, the noindex header is seen,
+#  and the pages drop out (usually within a few weeks).
+#
+#  Once  site:stg.bhagavadkarma.org  returns nothing, switch back to the
+#  Disallow rule above so staging is not crawled at all.
+# -----------------------------------------------------------------------------
+# User-agent: *
+# Allow: /
+# # Removal in progress: crawling is allowed ONLY so the noindex header is seen.
+# # Every staging response still sends X-Robots-Tag: noindex, nofollow.

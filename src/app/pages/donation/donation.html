@@ -1,6 +1,6 @@
 <!-- Page Header -->
-<div class="page-header parallaxie"
-     style="background-image:url('https://img.freepik.com/free-photo/donate-sign-charity-campaign_53876-127165.jpg');background-position:center;">
+<div class="page-header parallaxie donation-s1"
+     style="background-position: center;">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-12">
@@ -23,7 +23,7 @@
   <div class="container">
     <div class="row">
       <div class="col-lg-12">
-        <div class="our-appointment-box" style="align-items:baseline; padding:32px;">
+        <div class="our-appointment-box donation-s2">
 
           <!-- LEFT: Stepper Form -->
           <div class="appointment-form">
@@ -199,17 +199,17 @@
                       <div class="mb-2">
                         <label class="form-label fw-semibold">
                           PAN Number
-                          <span class="fw-normal text-muted" style="text-transform:none;letter-spacing:0;">(optional — for 80G receipt)</span>
+                          <span class="fw-normal text-muted donation-s3">(optional — for 80G receipt)</span>
                        
                         </label>
-                        <input type="text" class="form-control"
+                        <input type="text" class="form-control donation-s4"
                                [class.field-locked]="isLocked('pan')"
                                [(ngModel)]="dPan"
                                placeholder="ABCDE1234F" maxlength="10"
-                               style="text-transform:uppercase;"
+                              
                                [readonly]="isLocked('pan')">
                         @if (isLocked('pan')) {
-                          <div class="form-text text-muted" style="font-size:0.85rem;">
+                          <div class="form-text text-muted donation-s5">
                             <i class="fa-solid fa-lock me-1"></i>PAN is saved on your member profile and cannot be edited here.
                           </div>
                         }
@@ -218,7 +218,7 @@
                       <div class="mb-3">
                         <label class="form-label fw-semibold">
                           Address
-                          <span class="fw-normal text-muted" style="text-transform:none;letter-spacing:0;">(optional)</span>
+                          <span class="fw-normal text-muted donation-s3">(optional)</span>
                         </label>
                         <input type="text" class="form-control" [(ngModel)]="dAddress" placeholder="City, State">
                       </div>
@@ -274,8 +274,8 @@
                         </div>
                       }
 
-                      <p style="font-size:0.78rem;color:#9a8e78;margin-bottom:20px;">
-                        <i class="fa-solid fa-circle-info me-1" style="color:var(--accent-color);"></i>
+                      <p class="donation-s6" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-circle-info me-1 donation-s7"></i>
                         By clicking Donate Now, you agree to our terms. An 80G receipt will be sent to your email after successful payment.
                       </p>
 
@@ -302,7 +302,7 @@
           <!-- RIGHT: Impact Info -->
           <div class="our-appointment-content">
             <div class="section-title">
-              <h3 class="wow fadeInUp">Your Offering Matters</h3>
+              <span class="section-sub-title wow fadeInUp">Your Offering Matters</span>
               <h2 class="text-anime-style-2" data-cursor="-opaque">
                 Give with Purpose,<br><span>Transform Lives</span>
               </h2>
@@ -311,6 +311,7 @@
                 farmer welfare, and environmental stewardship — rooted in the timeless wisdom of Bhagavad Karma.
               </p>
             </div>
+<<<<<<< HEAD
         <div class="appointment-content-body">
 
   <!-- FIRST 4 - ALWAYS VISIBLE -->
@@ -386,6 +387,38 @@
   </div>
 
 </div>
+=======
+            <div class="appointment-content-body">
+              <div class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.2s">
+                <div class="icon-box"><i class="fa-solid fa-seedling fa-2x donation-s7"></i></div>
+                <div class="appointment-item-content">
+                  <h3>Environmental Restoration</h3>
+                  <p>Planting trees, protecting water bodies, and healing the land we live on.</p>
+                </div>
+              </div>
+              <div class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.3s">
+                <div class="icon-box"><i class="fa-solid fa-heart-pulse fa-2x donation-s7"></i></div>
+                <div class="appointment-item-content">
+                  <h3>Rural Healthcare</h3>
+                  <p>Free medical camps and holistic wellness programs for underserved communities.</p>
+                </div>
+              </div>
+              <div class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.4s">
+                <div class="icon-box"><i class="fa-solid fa-wheat-awn fa-2x donation-s7"></i></div>
+                <div class="appointment-item-content">
+                  <h3>Farmer Support</h3>
+                  <p>Empowering farmers with sustainable agriculture training and direct aid.</p>
+                </div>
+              </div>
+              <div class="appointment-item wow fadeInUp p-1 mb-3" data-wow-delay="0.5s">
+                <div class="icon-box"><i class="fa-solid fa-hands-praying fa-2x donation-s7"></i></div>
+                <div class="appointment-item-content">
+                  <h3>Spiritual Education</h3>
+                  <p>Free gurukula classes, workshops, and access to ancient wisdom for all.</p>
+                </div>
+              </div>
+            </div>
+>>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457
           </div>
 
         </div>
@@ -429,7 +462,7 @@
       @if (failTxnId() || failTime()) {
         <div class="fail-code">
           @if (failTime()) {
-            <div style="margin-bottom:6px; color:#842029;">{{ failTime() }}</div>
+            <div class="donation-s8">{{ failTime() }}</div>
           }
           @if (failTxnId()) {
             <div>Transaction ID &nbsp;<span>{{ failTxnId() }}</span></div>

@@ -517,6 +517,136 @@ body.mobile-menu-open {
   color: #e74c3c;
 }
 
+/* ── DESKTOP SUBMENU WRAPPING ─────────────────────────────
+   Moved verbatim from a <style> element that sat inside the navigation
+   <ul> in app.html (a <style> element is not valid content of <ul> in
+   HTML5). Angular already scoped that block to this component, so moving it
+   here keeps the exact same selector, specificity and result. */
+.submenu ul li a {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  display: block;
+  line-height: 1.5;
+}
 
-
-
+/* ── Extracted from inline style="" attributes in app.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.app-s1 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.app-s2 {
+  filter: brightness(0) invert(1) !important;
+  width: 49px !important;
+}
+.app-s3 {
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  white-space: nowrap !important;
+}
+.app-s4 {
+  filter: brightness(0) invert(1) !important;
+  width: 38px !important;
+}
+.app-s5 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.app-s6 {
+  filter: brightness(0) invert(1) !important;
+  height: 36px !important;
+}
+.app-s7 {
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+}
+.app-s8 {
+  cursor: pointer !important;
+}
+.app-s9 {
+  margin-right: 23px !important;
+  padding-right: 17px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.app-s10 {
+  filter: brightness(0) invert(1) !important;
+  width: 55px !important;
+}
+.app-s11 {
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+}
+.app-s12 {
+  font-size: 35px !important;
+}
+.app-s13 {
+  background-color: rgba(0,0,0,0.363) !important;
+}
+.app-s14 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  color: white !important;
+}
+.app-s15 {
+  color: white !important;
+}
+.app-s16 {
+  letter-spacing: .2em !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+.app-s17 {
+  color: #c0392b !important;
+  font-weight: 600 !important;
+}
+.app-s18 {
+  font-size: 12.5px !important;
+  color: #888 !important;
+}
+.app-s19 {
+  color: #4a6741 !important;
+  font-weight: 600 !important;
+}
+.app-s20 {
+  margin-bottom: 6px !important;
+}
+.app-s21 {
+  margin-top: 14px !important;
+}
+.app-s22 {
+  bottom: 16px !important;
+  background: white !important;
+  color: black !important;
+  align-items: center !important;
+}
+.app-s23 {
+  background: #2e7d32 !important;
+  padding: 10px !important;
+  border-radius: 78px !important;
+}
+.app-s24 {
+  font-size: 11px !important;
+  opacity: 0.75 !important;
+  margin-bottom: 2px !important;
+}
+.app-s25 {
+  font-size: 20px !important;
+  letter-spacing: 0.25em !important;
+  font-weight: 800 !important;
+}
+.app-s26 {
+  bottom: 80px !important;
+}

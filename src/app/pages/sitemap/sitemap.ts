@@ -29,13 +29,23 @@ interface PageMeta {
   link?: string;
 }
 
+<<<<<<< HEAD
 const SECTION_ORDER = ['About Us', 'Services', 'Act for Good','Initiatives', 'Store', 'More'];
+=======
+const SECTION_ORDER = [
+  'About Us', 'Services', 'Act for Good', 'Initiatives', 'Store', 'More',
+];
+>>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457
 
 const GROUP_ICONS: Record<string, string> = {
   'About Us': 'fa-circle-info',
   Services: 'fa-hand-holding-heart',
   'Act for Good': 'fa-hands-helping',
+<<<<<<< HEAD
   Initiatives: 'fa-list-check',
+=======
+  Initiatives: 'fa-seedling',
+>>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457
   Store: 'fa-store',
   More: 'fa-ellipsis-h',
 };
@@ -52,6 +62,7 @@ const S4 = 'col-lg-4 col-md-6';
  */
 const PAGE_META: Record<string, PageMeta> = {
   // About Us
+<<<<<<< HEAD
   'who-we-are': {
     title: 'Who We Are',
     desc: 'Our mission, values, and the story behind Bhagavad Karma',
@@ -76,6 +87,11 @@ const PAGE_META: Record<string, PageMeta> = {
     col: 'col-lg-4',
     section: 'About Us',
   },
+=======
+  'who-we-are': { title: 'Who We Are', desc: 'Our mission, values, and the story behind Bhagavad Karma', icon: 'fa-users', iconClass: '', col: 'col-lg-4', section: 'About Us' },
+  'our-guru': { title: 'Our Guru', desc: 'Meet Swami Bhadraanand and his spiritual journey', icon: 'fa-user-tie', iconClass: '', col: 'col-lg-4', section: 'About Us' },
+  wisdom: { title: 'Wisdom', desc: 'Ancient spiritual insights and timeless teachings', icon: 'fa-book-open', iconClass: '', col: 'col-lg-4', section: 'About Us' },
+>>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457
 
   // Services (matching navigation menu — only visible dropdown items)
   'aura-mechanism': {
@@ -136,6 +152,7 @@ const PAGE_META: Record<string, PageMeta> = {
   },
 
   // Act for Good
+<<<<<<< HEAD
   'feed-a-monk': {
     title: 'Monk',
     desc: 'Monastic life & spiritual discipline',
@@ -225,6 +242,25 @@ const PAGE_META: Record<string, PageMeta> = {
     col: S3,
     section: 'Initiatives',
   },
+=======
+  'feed-a-monk': { title: 'Monk', desc: 'Monastic life & spiritual discipline', icon: 'fa-praying-hands', iconClass: 'monk-icon', col: S3, section: 'Act for Good' },
+  'the-vision-in-action-of-bhagavad-karma': { title: 'Our Vision', desc: 'Our mission & long-term goals for society', icon: 'fa-eye', iconClass: 'vision-icon', col: S3, section: 'Act for Good' },
+  'support-for-dharma-samrakshana': { title: 'Support', desc: 'How you can contribute & get involved', icon: 'fa-hand-holding-heart', iconClass: 'support-icon', col: S3, section: 'Act for Good' },
+  'pancha-anga-karma-vruksham': { title: 'Pancha Anga', desc: 'The fivefold path of spiritual practice', icon: 'fa-om', iconClass: 'anga-icon', col: S3, section: 'Act for Good' },
+
+  // Initiatives (matching the "Initiatives" navigation menu). Keys were updated
+  // to the renamed routes — the old keys (environment, livelihood,
+  // rural-healthcare) no longer matched the Router, so these cards had fallen
+  // into "More" with blank descriptions.
+  'agriculture-development': { title: 'Agriculture Development', desc: 'Sustainable farming & farmer training', icon: 'fa-wheat-awn', iconClass: 'farmer-icon', col: S3, section: 'Initiatives' },
+  'de-addiction-programs': { title: 'De-Addiction Programs', desc: 'Counselling & recovery support', icon: 'fa-hand-holding-medical', iconClass: 'health-icon', col: S3, section: 'Initiatives' },
+  'environment-protection': { title: 'Environment Protection', desc: 'Sustainability & conservation efforts', icon: 'fa-tree', iconClass: 'env-icon', col: S3, section: 'Initiatives' },
+  'farmer-support': { title: 'Farmer Support', desc: 'Empowering agricultural communities', icon: 'fa-tractor', iconClass: 'farmer-icon', col: S3, section: 'Initiatives' },
+  'livelihood-for-all': { title: 'Livelihood for All', desc: 'Economic growth & skill development', icon: 'fa-briefcase', iconClass: 'liv-icon', col: S3, section: 'Initiatives' },
+  'rural-self-sufficiency': { title: 'Rural Self-Sufficiency', desc: 'Self-reliant, sustainable villages', icon: 'fa-house-chimney', iconClass: 'health-icon', col: S3, section: 'Initiatives' },
+  // 'social-support': { title: 'Social Support', desc: 'Community welfare & relief efforts', icon: 'fa-hand-holding-heart', iconClass: 'support-icon', col: S3, section: 'Initiatives' },
+  'community-well-being': { title: 'Community Well-Being', desc: 'Community well-being initiatives & social harmony', icon: 'fa-people-arrows', iconClass: 'support-icon', col: S3, section: 'Initiatives' },
+>>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457
 
   // Store
   // 'store/:category': { title: 'Skincare', desc: 'Herbal & natural skincare essentials', icon: 'fa-hand-sparkles', iconClass: 'skin-icon', col: S4, section: 'Store', link: 'store/skincare' },
@@ -288,11 +324,20 @@ export class SitemapComponent {
   readonly groups: SitemapGroup[] = this.buildGroups();
 
   private buildGroups(): SitemapGroup[] {
-    // Paths that actually exist in the Router (excluding redirect aliases).
+    // Paths that actually exist in the Router (excluding redirect aliases, the
+    // 404 wildcard and pages marked noindex in seo-data.ts — e.g. the unlaunched
+    // store — so the human sitemap and sitemap.xml list the same pages).
     const routePaths = new Set(
       this.router.config
+<<<<<<< HEAD
         .filter((r) => !(r as { redirectTo?: string }).redirectTo)
         .map((r) => r.path ?? ''),
+=======
+        // `redirectTo` can be '' (e.g. /home → /), so test for presence, not truthiness.
+        .filter((r) => r.redirectTo === undefined)
+        .map((r) => r.path ?? '')
+        .filter((p) => p !== '**' && !SEO_ROUTES[p]?.noindex && !SEO_ROUTES[p]?.canonicalPath)
+>>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457
     );
 
     const bySection = new Map<string, SitemapItem[]>();
@@ -315,6 +360,7 @@ export class SitemapComponent {
 
     // 2. Routes present in the Router but not yet described here → "More".
     // Routes to exclude from the sitemap entirely (hidden pages, commented-out nav items, etc.)
+<<<<<<< HEAD
     const skip = new Set([
       '',
       'home',
@@ -332,6 +378,9 @@ export class SitemapComponent {
       'livelihood',
       'rural-healthcare',
     ]);
+=======
+    const skip = new Set(['', 'sitemap', 'emotional-wellness', 'physical-wellness', 'therapeutic-wellness', 'maha-vashya']);
+>>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457
     for (const path of routePaths) {
       if (skip.has(path) || PAGE_META[path] || path.includes(':')) continue;
       const seo = SEO_ROUTES[path];

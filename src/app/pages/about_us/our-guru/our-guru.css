@@ -49,3 +49,305 @@
     color: #555;
   }
 }
+
+/* ── Moved from a <style> element in our-guru.html (block 1) ──
+   Angular already scoped template <style> blocks to this component, so
+   moving the rules here keeps the same selectors, specificity and order. */
+
+    .about-images1:hover .about-image-title h2{
+        color: var(--accent-color);
+    }
+
+/* ── Moved from a <style> element in our-guru.html (block 2) ──
+   Angular already scoped template <style> blocks to this component, so
+   moving the rules here keeps the same selectors, specificity and order. */
+
+
+@media (max-width:600px) {
+    #cardresponsive{
+        flex-direction: column;
+    }
+    .col-6{
+        width: 100% !important;
+    }
+    .about-image img{
+        object-fit: cover;
+    }
+}
+
+    .ach-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 45px 30px 35px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        border: 1px solid rgba(0,0,0,0.04);
+    }
+    .ach-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+    }
+    .ach-icon-circle {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 22px;
+        transition: transform 0.35s ease;
+    }
+    .ach-card:hover .ach-icon-circle {
+        transform: scale(1.12) rotate(5deg);
+    }
+    .ach-number {
+        font-size: 50px;
+        font-weight: 800;
+        color: var(--heading-color);
+        line-height: 1;
+        margin-bottom: 10px;
+        font-family: 'Playfair Display', Georgia, serif;
+    }
+    .ach-label {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--heading-color);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin: 0;
+    }
+    @media (max-width: 768px) {
+        .ach-number { font-size: 40px; }
+        .ach-card { padding: 30px 20px 25px; }
+    }
+
+    /* ===== 3-COL AWARD CARDS ===== */
+    .award-main-img {
+        margin-top: 20px;
+    }
+    .award-3col-card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 28px 18px 22px;
+        text-align: center;
+        box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+        transition: all 0.4s ease;
+        border: 1px solid rgba(0,0,0,0.04);
+        height: 100%;
+    }
+    .award-3col-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 45px rgba(0,0,0,0.12);
+        border-color: var(--accent-color);
+    }
+    .award-3col-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--bg-color-1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+        padding: 14px;
+        transition: background 0.3s ease, transform 0.4s ease;
+    }
+    .award-3col-card:hover .award-3col-icon {
+        background: var(--accent-color);
+        transform: scale(1.1) rotate(5deg);
+    }
+    .award-3col-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: brightness(0) saturate(100%) invert(38%) sepia(98%) saturate(400%) hue-rotate(340deg);
+        transition: filter 0.3s ease;
+    }
+    .award-3col-card:hover .award-3col-icon img {
+        filter: brightness(0) invert(1);
+    }
+    .award-3col-card h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--heading-color);
+        margin-bottom: 8px;
+        transition: color 0.3s ease;
+    }
+    .award-3col-card:hover h3 {
+        color: var(--accent-color);
+    }
+    .award-3col-card p {
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--text-color);
+        margin: 0;
+    }
+ 
+    @media (max-width: 992px) {
+        .award-main-img {
+            margin-bottom: 30px;
+        }
+    }
+    @media (max-width: 576px) {
+        .award-3col-card {
+            padding: 20px 14px 18px;
+        }
+        .award-3col-icon {
+            width: 50px;
+            height: 50px;
+            padding: 12px;
+        }
+        .award-3col-card h3 {
+            font-size: 14px;
+        }
+    }
+
+/* ── Extracted from inline style="" attributes in our-guru.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.our-guru-s1 {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.our-guru-s2 {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%,-50%) !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: cover !important;
+  z-index: 0 !important;
+}
+.our-guru-s3 {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(0,0,0,0.5) !important;
+  z-index: 1 !important;
+}
+.our-guru-s4 {
+  position: relative !important;
+  z-index: 2 !important;
+}
+.our-guru-s5 {
+  margin-top: 10px !important;
+}
+.our-guru-s6 {
+  position: relative !important;
+  text-align: center !important;
+  margin: 20px 0 !important;
+}
+.our-guru-s7 {
+  display: flex !important;
+  justify-content: center !important;
+}
+.our-guru-s8 {
+  display: inline-block !important;
+  width: 100% !important;
+}
+.our-guru-s9 {
+  width: 100% !important;
+  border-radius: 13px !important;
+}
+.our-guru-s10 {
+  margin-top: 15px !important;
+  text-align: center !important;
+  font-style: italic !important;
+}
+.our-guru-s11 {
+  background: var(--bg-color-1) !important;
+}
+.our-guru-s12 {
+  margin-top: 15px !important;
+}
+.our-guru-s13 {
+  margin: 0 !important;
+}
+.our-guru-s14 {
+  width: 100% !important;
+  border-radius: 16px !important;
+}
+.our-guru-s15 {
+  width: 100% !important;
+  height: 500px !important;
+  object-fit: contain !important;
+}
+.our-guru-s16 {
+  margin-top: 30px !important;
+}
+.our-guru-s17 {
+  color: var(--accent-color) !important;
+}
+.our-guru-s18 {
+  font-size: 32px !important;
+}
+.our-guru-s19 {
+  margin: 20px 0 !important;
+  color: var(--heading-color) !important;
+  font-weight: 700 !important;
+}
+.our-guru-s20 {
+  margin-top: 20px !important;
+}
+.our-guru-s21 {
+  font-style: italic !important;
+  font-size: 16px !important;
+  line-height: 1.8 !important;
+  color: var(--text-color) !important;
+}
+.our-guru-s22 {
+  font-size: 14px !important;
+  color: var(--text-color) !important;
+}
+.our-guru-s23 {
+  padding-top: 0 !important;
+}
+.our-guru-s24 {
+  width: 100% !important;
+  border-radius: 13px !important;
+  max-width: 100% !important;
+  height: 700px !important;
+  object-fit: cover !important;
+}
+.our-guru-s25 {
+  width: 100% !important;
+}
+.our-guru-s26 {
+  text-align: center !important;
+}
+
+/* ── Caption + tagline (HTML5 outline fix) ─────────────────────────────────
+   These two lines are a photo caption and a tagline, not section headings,
+   but were marked up as <h5> and <h4> — which made the page outline jump
+   h3 → h5 and h2 → h4. They are now <p>; the rules below reproduce exactly
+   what the heading tags gave them (theme h1–h6 rule + Bootstrap's base
+   h5/h4 size) and neutralise the theme's global <p> rule
+   (line-height 1.6em, margin-bottom 1.5em, text-align justify). */
+.guru-caption,
+.guru-tagline {
+  font-family: var(--accent-font);
+  font-weight: 400;
+  line-height: 1.2em;
+  color: var(--primary-color);
+  text-align: inherit;
+}
+.guru-caption {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.guru-tagline {
+  font-size: calc(1.275rem + .3vw);
+}
+@media (min-width: 1200px) {
+  .guru-tagline {
+    font-size: 1.5rem;
+  }
+}

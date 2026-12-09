@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AuraMechanism } from './aura-mechanism';
+import { AuraMechanismComponent } from './aura-mechanism';
 
-describe('AuraMechanism', () => {
-  let component: AuraMechanism;
-  let fixture: ComponentFixture<AuraMechanism>;
+describe('AuraMechanismComponent', () => {
+  let component: AuraMechanismComponent;
+  let fixture: ComponentFixture<AuraMechanismComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AuraMechanism],
+      imports: [AuraMechanismComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AuraMechanism);
+    fixture = TestBed.createComponent(AuraMechanismComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

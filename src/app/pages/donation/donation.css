@@ -234,4 +234,41 @@ font-size: 0.85rem;
   flex-shrink: 0;
 }
 
+<<<<<<< HEAD
 
+=======
+/* ── Extracted from inline style="" attributes in donation.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.donation-s1 {
+  background-image: url('https://img.freepik.com/free-photo/donate-sign-charity-campaign_53876-127165.jpg') !important;
+}
+.donation-s2 {
+  align-items: baseline !important;
+  padding: 32px !important;
+}
+.donation-s3 {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.donation-s4 {
+  text-transform: uppercase !important;
+}
+.donation-s5 {
+  font-size: 0.85rem !important;
+}
+.donation-s6 {
+  font-size: 0.78rem !important;
+  color: #9a8e78 !important;
+}
+.donation-s7 {
+  color: var(--accent-color) !important;
+}
+.donation-s8 {
+  margin-bottom: 6px !important;
+  color: #842029 !important;
+}
+>>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457

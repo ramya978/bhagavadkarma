@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { StoreDetails } from './store-details';
+import { StoreDetailsComponent } from './store-details';
 
-describe('StoreDetails', () => {
-  let component: StoreDetails;
-  let fixture: ComponentFixture<StoreDetails>;
+describe('StoreDetailsComponent', () => {
+  let component: StoreDetailsComponent;
+  let fixture: ComponentFixture<StoreDetailsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [StoreDetails],
+      imports: [StoreDetailsComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(StoreDetails);
+    fixture = TestBed.createComponent(StoreDetailsComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

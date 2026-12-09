@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SpiritualWellness } from './spiritual-wellness';
+import { SpiritualWellnessComponent } from './spiritual-wellness';
 
-describe('SpiritualWellness', () => {
-  let component: SpiritualWellness;
-  let fixture: ComponentFixture<SpiritualWellness>;
+describe('SpiritualWellnessComponent', () => {
+  let component: SpiritualWellnessComponent;
+  let fixture: ComponentFixture<SpiritualWellnessComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SpiritualWellness],
+      imports: [SpiritualWellnessComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SpiritualWellness);
+    fixture = TestBed.createComponent(SpiritualWellnessComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

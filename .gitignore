@@ -1,15 +1,15 @@
 # ============================================================================
-#  .gitignore — Bhagavad Karma (Angular 21)
-#  See https://docs.github.com/get-started/getting-started-with-git/ignoring-files
+#  .gitignore — Bhagavad Karma (Angular 21, prerendered static site)
+#  See https://docs.github.com/get-started/git-basics/ignoring-files
 # ============================================================================
 
-# ── Angular / Build Output ──────────────────────────────────────────────────
+# ── Angular Build Output ────────────────────────────────────────────────────
 /dist/
 /tmp/
 /out-tsc/
 /bazel-out/
 /.angular/
-/.angular/cache
+*.tsbuildinfo
 
 # ── Dependencies ────────────────────────────────────────────────────────────
 /node_modules/
@@ -17,11 +17,13 @@
 # ── Environment & Secrets ───────────────────────────────────────────────────
 .env
 .env.*
+!.env.example
 *.local
 
 # ── Logs ────────────────────────────────────────────────────────────────────
 *.log
 npm-debug.log*
+yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
@@ -32,11 +34,17 @@ testem.log
 /typings
 __screenshots__/
 
-# ── Tooling output ──────────────────────────────────────────────────────────
+# ── Tooling output / caches ─────────────────────────────────────────────────
 graphify-out/
 .sass-cache/
+.eslintcache
+*.cache
 /connect.lock
 /libpeerconnection.log
+seo-build-report.json
+# Leftovers from interrupted case-only folder renames on Windows
+*__case_tmp/
+*-case-fix/
 
 # ── IDE / Editor ────────────────────────────────────────────────────────────
 .idea/
@@ -46,6 +54,7 @@ graphify-out/
 *.launch
 .settings/
 *.sublime-workspace
+*.swp
 .history/*
 
 # VS Code — ignore local settings but KEEP shared team config files
@@ -62,14 +71,35 @@ bin/
 obj/
 *.suo
 *.user
-*.cache
+
+# ── Not published to the repository (kept on the office machine only) ───────
+# Word/Markdown documentation for the owner and the developer.
+docs/
+# Original image + video masters and the unused theme assets (about 300 MB).
+# The originals are also still in this repository's history (commit ac45157),
+# so nothing is lost by keeping the folder local.
+archive/
+# Downloads of the live server, and any "before the fix" copies.
+*backup*/
+*_backup*/
+public_html/
+public_html*/
 
 # ── OS Files ────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
 
 # ============================================================================
-#  Do NOT ignore (kept intentionally, listed for reviewer clarity):
+#  Intentionally NOT ignored (listed for reviewer clarity):
 #    angular.json, package.json, package-lock.json, .editorconfig,
-#    tsconfig*.json, src/assets/, public/ (robots.txt, sitemap.xml, llms.txt)
+#    tsconfig*.json, src/assets/, public/ (robots.txt, sitemap.xml, llms.txt,
+#    robots-staging.txt, .htaccess, icons), scripts/,
+#    src/app/services/seo-lastmod.generated.ts (needed for dev builds).
+#
+#  NOT in the repository: docs/ and archive/ (see above), and the server's
+#  public_html/api/*.php form handlers, which hold live database credentials
+#  and are deployed by hand.
 # ============================================================================

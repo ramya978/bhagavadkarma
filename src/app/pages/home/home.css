@@ -1,0 +1,108 @@
+
+
+/* ── Moved from a <style> element in home.html (block 1) ──
+   Angular already scoped template <style> blocks to this component, so
+   moving the rules here keeps the same selectors, specificity and order. */
+
+
+
+.pricing-item {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  cursor: pointer;
+}
+
+.pricing-item:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 6px 12px rgba(0,0,0,0.08);
+  z-index: 10;
+  position: relative;
+}
+
+
+.scrolling-ticker {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #f5f2ec;
+  /* margin-bottom: 42px;
+  margin-top: 42px; */
+}
+.ticker-band {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  /* overflow: hidden; */
+}
+.ticker-track {
+  display: flex;
+  align-items: center;
+  animation: ticker-move 20s linear infinite;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ticker-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 32px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: black;
+}
+.ticker-track span .star {
+  color: #c9a97f;
+  font-size: 16px;
+  line-height: 1;
+}
+@keyframes ticker-move {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.scrolling-ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* ── Extracted from inline style="" attributes in home.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.home-s1 {
+  width: 80px !important;
+}
+.home-s2 {
+  width: 100px !important;
+}
+.home-s3 {
+  text-align: center !important;
+}
+.home-s4 {
+  border-radius: 13px 13px 0 0 !important;
+}
+.home-s5 {
+  max-width: 51px !important;
+}
+.home-s6 {
+  height: 100% !important;
+}
+.home-s7 {
+  max-width: 110px !important;
+}
+.home-s8 {
+  height: 500px !important;
+}
+.home-s9 {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 13px !important;
+}
+.home-s10 {
+  object-fit: cover !important;
+}
+.home-s11 {
+  color: white !important;
+}

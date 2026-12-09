@@ -1,0 +1,50 @@
+
+
+/* ── Extracted from inline style="" attributes in wisdom.html ──────────
+   HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
+   exactly the declarations that were inline on its element(s). !important is
+   deliberate: an inline style out-ranks every stylesheet rule, so it is the only
+   way to keep the rendered result identical (theme rules such as
+   ".section-title h2" would otherwise win). */
+.wisdom-s1 {
+  background-image: url('/assets/images/banners/wisdom-lotus-meditation-banner.webp') !important;
+}
+.wisdom-s2 {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(0,0,0,0.5) !important;
+  z-index: 1 !important;
+}
+.wisdom-s3 {
+  position: relative !important;
+  z-index: 2 !important;
+}
+.wisdom-s4 {
+  width: 500px !important;
+  height: 600px !important;
+}
+.wisdom-s5 {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 13px !important;
+  object-fit: cover !important;
+}
+.wisdom-s6 {
+  border-radius: 14px 14px 0 0 !important;
+}
+.wisdom-s7 {
+  filter: brightness(0) invert(1) !important;
+  max-width: 70px !important;
+}
+.wisdom-s8 {
+  border-radius: 15px !important;
+}
+.wisdom-s9 {
+  height: 465px !important;
+}
+.wisdom-s10 {
+  height: 100% !important;
+}

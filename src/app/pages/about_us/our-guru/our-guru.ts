@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
   Component,
@@ -6,7 +6,9 @@ import {
   ViewChild,
   AfterViewInit,
   OnDestroy,
-  ChangeDetectorRef
+  ChangeDetectorRef,
+  PLATFORM_ID,
+  inject
 } from '@angular/core';
 
 interface Achievement {
@@ -67,9 +69,13 @@ export class OurGuruComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
+  /** False during build-time prerendering (no IntersectionObserver / rAF there). */
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
   constructor(private cdr: ChangeDetectorRef) {}
 
   ngAfterViewInit(): void {
+    if (!this.isBrowser) return;
     // Fallback in case IntersectionObserver never fires (already-visible element etc.)
     const fallback = setTimeout(() => {
       this.startAnimation();

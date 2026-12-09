@@ -53,7 +53,7 @@
         <div class="col-lg-6">
           <div class="pd-content">
             <span class="pd-category">{{ p.category }}</span>
-            <h1 class="pd-title" data-cursor="-opaque">{{ p.name }}</h1>
+            <h2 class="pd-title" data-cursor="-opaque">{{ p.name }}</h2>
 
             <div class="pd-stars">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
@@ -107,7 +107,7 @@
       </div>
     } @else {
       <div class="text-center py-5">
-        <p style="font-size:18px;color:#888;">
+        <p class="store-details-s1">
           Product not found. <a routerLink="/store/skincare">Go back to Store</a>
         </p>
       </div>
@@ -162,13 +162,13 @@
           <span>Subtotal</span>
           <span>₹{{ subtotal().toLocaleString('en-IN') }}</span>
         </div>
-        <div class="co-order-row" style="font-size:12.5px;color:#888;">
+        <div class="co-order-row store-details-s2">
           <span>GST (18%)</span>
-          <span style="color:#c0392b;font-weight:600;">₹{{ gstAmount().toLocaleString('en-IN') }}</span>
+          <span class="store-details-s3">₹{{ gstAmount().toLocaleString('en-IN') }}</span>
         </div>
-        <div class="co-order-row" style="font-size:12.5px;color:#888;">
+        <div class="co-order-row store-details-s2">
           <span>Shipping</span>
-          <span style="color:#4a6741;font-weight:600;">FREE</span>
+          <span class="store-details-s4">FREE</span>
         </div>
         <div class="co-order-total">
           <span>Total Payable</span>
@@ -194,7 +194,7 @@
           <label>Phone</label>
           <input type="text" [value]="authService.userPhone()" class="co-readonly" readonly>
         </div>
-        <div class="co-field" style="margin-top:6px;">
+        <div class="co-field store-details-s5">
           <label>Delivery Address <span class="req">*</span></label>
           <input type="text"
                  [ngModel]="memAddress()"
@@ -231,7 +231,7 @@
           <label>Phone</label>
           <input type="text" [value]="savedMemberPhone()" class="co-readonly" readonly>
         </div>
-        <div class="co-field" style="margin-top:6px;">
+        <div class="co-field store-details-s5">
           <label>Delivery Address <span class="req">*</span></label>
           <input type="text"
                  [ngModel]="memAddress()"
@@ -321,21 +321,21 @@
             <!-- OTP input section -->
             @if (otpSent() && !otpVerified()) {
               <div>
-                <div class="co-field" style="margin-bottom:6px;">
+                <div class="co-field store-details-s6">
                   <label>Enter OTP <span class="req">*</span></label>
-                  <input type="text"
+                  <input class="store-details-s7" type="text"
                          [ngModel]="otpInput()"
                          (ngModelChange)="otpInput.set($event); otpInputError.set('')"
                          name="otpInput"
                          maxlength="6"
                          placeholder="• • • • • •"
                          [class.input-error]="otpInputError()"
-                         style="letter-spacing:.25em;text-align:center;font-size:20px;font-weight:700;">
+                        >
                   @if (otpInputError()) { <span class="co-error">{{ otpInputError() }}</span> }
                 </div>
 
                 @if (otpStatus()) {
-                  <div [class]="otpStatusClass()" style="margin-bottom:8px;">{{ otpStatus() }}</div>
+                  <div class="store-details-s8" [class]="otpStatusClass()">{{ otpStatus() }}</div>
                 }
 
                 @if (showVerifyBtn()) {
@@ -360,7 +360,7 @@
 
             <!-- Status after OTP flow -->
             @if (!otpSent() && otpStatus()) {
-              <div [class]="otpStatusClass()" style="margin-bottom:10px;">{{ otpStatus() }}</div>
+              <div class="store-details-s9" [class]="otpStatusClass()">{{ otpStatus() }}</div>
             }
 
             <!-- Verified badge -->
@@ -373,7 +373,7 @@
 
             <!-- Address — only after OTP verified -->
             @if (otpVerified()) {
-              <div class="co-field" style="margin-top:14px;">
+              <div class="co-field store-details-s10">
                 <label>Delivery Address <span class="req">*</span></label>
                 <input type="text"
                        [ngModel]="memAddress()"
@@ -423,14 +423,14 @@
 
 <!-- OTP TOAST (dev helper) -->
 @if (otppassword()) {
-  <div class="cart-toast show"
-       style="bottom:16px;background:white;color:black;align-items:center;">
-    <div class="toast-icon" style="background:#2e7d32;padding:10px;border-radius:50%;">
-      <i class="fa-solid fa-key" style="color:white;"></i>
+  <div class="cart-toast show store-details-s11"
+      >
+    <div class="toast-icon store-details-s12">
+      <i class="fa-solid fa-key store-details-s13"></i>
     </div>
     <div>
-      <div style="font-size:11px;opacity:.7;margin-bottom:2px;">Your OTP</div>
-      <div style="font-size:20px;letter-spacing:.25em;font-weight:800;">{{ generatedOtp() }}</div>
+      <div class="store-details-s14">Your OTP</div>
+      <div class="store-details-s15">{{ generatedOtp() }}</div>
     </div>
   </div>
 }
@@ -446,7 +446,7 @@
 }
 
 @if (toast1Visible()) {
-  <div class="cart-toast show" style="bottom:80px;">
+  <div class="cart-toast show store-details-s16">
     <div class="toast-icon"><i class="fa-solid fa-copy"></i></div>
     <span>Order ID copied!</span>
   </div>

@@ -1,17 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Environment } from './environment';
+import { EnvironmentComponent } from './environment';
 
-describe('Environment', () => {
-  let component: Environment;
-  let fixture: ComponentFixture<Environment>;
+describe('EnvironmentComponent', () => {
+  let component: EnvironmentComponent;
+  let fixture: ComponentFixture<EnvironmentComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Environment],
+      imports: [EnvironmentComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Environment);
+    fixture = TestBed.createComponent(EnvironmentComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
