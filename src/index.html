@@ -93,18 +93,6 @@
 
   <app-root></app-root>
 
-<<<<<<< HEAD
-    These were carried over from the original static theme and are now fully
-    re-implemented in Angular — see:
-        • src/app/app.ts                     (cart drawer, checkout, OTP, toasts)
-        • src/app/services/cart.ts           (cart state)
-        • src/app/pages/**/*.ts              (page forms)
-    Keeping them here duplicated global functions, bound to elements Angular
-    controls, and shipped dead code. They have been deleted to keep the DOM
-    single-owned by Angular. No UI or behaviour changed.
-    ════════════════════════════════════════════════════════════════════════
-  -->
-
   <!--
     REMOVED: inline scroll-to-top + toggleMenu() helpers. Both are already
     implemented reactively in src/app/app.ts (onScroll + toggleMenu()), so the
@@ -151,11 +139,9 @@
        so it is deferred to keep it off the critical rendering path (better INP/LCP). -->
   <script src="https://checkout.razorpay.com/v1/checkout.js" ></script>
 
-=======
   <!-- Theme scripts are bundled + minified into app.min-[hash].js (angular.json "scripts"),
        injected before </body>. Unused theme plugins are documented in src/assets/js/README.md. -->
   <!-- Razorpay Checkout: deferred, only needed when a visitor pays -->
   <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
->>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457
 </body>
 </html>

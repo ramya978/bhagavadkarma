@@ -234,9 +234,7 @@ font-size: 0.85rem;
   flex-shrink: 0;
 }
 
-<<<<<<< HEAD
 
-=======
 /* ── Extracted from inline style="" attributes in donation.html ──────────
    HTML5/CSS3 cleanup: presentation moved out of the markup. Each class holds
    exactly the declarations that were inline on its element(s). !important is
@@ -271,4 +269,3 @@ font-size: 0.85rem;
   margin-bottom: 6px !important;
   color: #842029 !important;
 }
->>>>>>> ee26fa223e7571d340e2e73b4a3219260a70f457
