@@ -11,8 +11,8 @@ interface AppointmentPayload {
   phone: string;
   address: string;
   message: string;
-  appointmentDate: string;
-  appointmentTime: string;
+  // appointmentDate: string;
+  // appointmentTime: string;
 }
 
 type ToastState = 'success' | 'error' | null;
@@ -139,8 +139,8 @@ export class AppontmentComponent {
       phone: this.phone,
       address: this.address,
       message: this.message,
-      appointmentDate: this.date,
-      appointmentTime: this.formatTimeTo12Hour(this.time),
+      // appointmentDate: this.date,
+      // appointmentTime: this.formatTimeTo12Hour(this.time),
     };
 
     this.isSubmitting.set(true);
